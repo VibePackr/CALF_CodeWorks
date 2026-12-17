@@ -4,7 +4,7 @@
 
 `CALF CodeWorks` is a pure-Rust Minimal-TCB local development environment (`calf-codeworks`) paired with a deterministic governance and extension sandbox (`calf-govctl`, `cwext`, `calf-wasm-host`), built for **air-gapped and offline development environments**.
 
-This repository publishes only the **public Plugin SDK (`sdk/`), documentation (`docs/`), and open-source notices (`THIRD_PARTY_NOTICES.md`)** for `CALF CodeWorks`. Proprietary host, UI, and governance engine source code is not included in this repository. Prebuilt binaries are distributed via **GitHub Releases (`v1.9.26`)** across **3 Vanilla Core** packages and **3 Local-LLM (Gemma 3 1B IT)** packages.
+This repository publishes only the **public Plugin SDK (`sdk/`), documentation (`docs/`), and open-source notices (`THIRD_PARTY_NOTICES.md`)** for `CALF CodeWorks`. Proprietary host, UI, and governance engine source code is not included in this repository. Prebuilt binaries are distributed via **GitHub Releases (`v1.9.33`)** in two clearly separated editions across **macOS (`arm64`)**, **Linux (`x86_64` / `amd64`)**, and **Windows (`x86_64`)**: **Pure-Rust Minimal-TCB** (`CodeWorks-Local-*` / `codeworks-local_*`) and **Tauri Desktop** (`CodeWorks-1.9.33-macOS-arm64.dmg`, `CodeWorks-Desktop-*` / `codeworks-desktop_*`).
 
 ---
 
@@ -33,31 +33,33 @@ This repository publishes only the **public Plugin SDK (`sdk/`), documentation (
 
 ---
 
-## Downloads (`v1.9.26` Release — 6 Binaries)
+## Downloads (`v1.9.33` Release — Separated Minimal-TCB & Tauri Desktop)
 
-All release archives are distributed on [GitHub Releases (`v1.9.26`)](https://github.com/VibePakcr/CALF_CodeWorks/releases/tag/v1.9.26).
+All release archives, SHA-256/384/512 checksums, PQC-anchored `.release-manifest.json` files, and CycloneDX/SPDX SBOMs are distributed on [GitHub Releases (`v1.9.33`)](https://github.com/VibePakcr/CALF_CodeWorks/releases/tag/v1.9.33).
 
-### 1) Vanilla Core (`core` — No Embedded Model)
-Intended for loopback inference servers (`Ollama`, `llama-server`, `vLLM`, `LM Studio`), local Agent CLIs, Tier 3 MCP bridges, or post-install `.gguf` mounting (`--model-dir`).
+### 1) Pure-Rust Minimal-TCB (`Node 0 B` · `Tauri 0 B` · `JIT 0 B`)
+Zero-Tauri pure-Rust host (`calf-codeworks`), zero Node.js, zero JIT RWX. Uses an isolated ephemeral browser shell on macOS/Linux/Windows. macOS includes sealed `Gemma 3 1B IT (Q4_0)` weights + `calf-infer` (regenerated post-sign `calf-infer.sha256`), accompanied by `codeworks-minimal-tcb.{cdx,spdx,sbom-manifest}.json`. Linux and Windows ship the lightweight `Core` host (`--model-dir` / loopback / Agent CLI / Tier 3 bridge compatible).
 
-| OS / Architecture | Archive | Size | SHA-256 | Signing & Notarization Status |
+| OS / Architecture | File | Size | SHA-256 | Signing & Verification Status |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-Core-1.9.26-macos-arm64.dmg` | 28.5 MiB (`29,936,399` B) | `246c1ee592ddb4d2953aa21f31ad96519ef5c4e0623a4eb052bd254c964e0a83` | Developer ID signed, Apple notarized & stapled |
-| **Linux** (`x86_64`) | `CodeWorks-Core-1.9.26-linux-x86_64.tar.gz` | 25.8 MiB (`27,071,009` B) | `dd9174584e85fb91a01b952c5b39c4b9db3572ead632f512bfd314cba861c8df` | Unsigned archive (PQC-anchored release manifest) |
-| **Windows** (`x86_64`) | `CodeWorks-Core-1.9.26-windows-x86_64.zip` | 25.9 MiB (`27,145,762` B) | `b7e02b06918b9858172a52f330f8d16ea15b0289bf1fe27dbe027316eed46f6a` | Authenticode unsigned (PE W^X & CFG verified) |
+| **macOS** (`arm64`) | `CodeWorks-Local-1.9.33-macOS-arm64.dmg` | 882.3 MiB (`925,200,536` B) | `86cf1bca8273bb5342f5fca7a601c3fa8d06250c4f5e3482b11e4092650be88b` | Developer ID signed, Apple notarized & stapled (`CodeWorks Local.app`, Gemma 3 1B IT `Q4_0`) |
+| **Linux** (`x86_64`) | `CodeWorks-Local-1.9.33-linux-x86_64.tar.gz` | 26.1 MiB (`27,324,364` B) | `2fce7d94758ef8d6e793ce30900147caeda7f8406076bb9f33bf08dc89aec1dd` | Unsigned tarball (PQC-anchored release manifest, `bwrap` verified) |
+| **Linux** (`amd64` `.deb`) | `codeworks-local_1.9.33_amd64.deb` | 19.6 MiB (`20,525,888` B) | `7c818049f7e58608919356ab11af2ff3983ef1400c9c3ddbc7089dba33da56ce` | Unsigned `.deb` package |
+| **Windows** (`x86_64`) | `CodeWorks-Local-1.9.33-windows-x86_64.zip` | 29.3 MiB (`30,674,760` B) | `faabb6f46fb57ff7aa71968fb0de4359d095d0d2d257f971bb32f58f157c62a1` | Authenticode unsigned (PE W^X & CFG verified, runtime tested) |
 
-### 2) Local-LLM (`local-llm` — Embedded Gemma 3 1B IT `Q4_0` + `calf-infer`)
-Includes sealed `Gemma 3 1B IT (Q4_0)` `.gguf` weights, the `llama.cpp`/`ggml`-based `calf-infer` engine, and CNSA 2.0 hybrid model-pack signature verification for immediate offline inference.
+### 2) Tauri Desktop (`CodeWorks.app` / `codeworks-desktop` + Pure-Rust Host)
+Native OS webview application shell (`calf-codeworks-desktop`, native menubar integration, macOS Sparkle/signed-DMG updater) paired with the pure-Rust host (`calf-codeworks`). macOS includes sealed `Gemma 3 1B IT (Q4_0)` weights + `calf-infer`, accompanied by `codeworks.{cdx,spdx,sbom-manifest}.json`.
 
-| OS / Architecture | Archive | Size | SHA-256 | Signing & Notarization Status |
+| OS / Architecture | File | Size | SHA-256 | Signing & Verification Status |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-Local-LLM-1.9.26-macos-arm64.dmg` | 882.3 MiB (`925,131,560` B) | `884c2eef3eaf82ebe2517367472c97876319d5eb261fdc64d05ea52dd213c5af` | Developer ID signed, Apple notarized & stapled (`MTL0`) |
-| **Linux** (`x86_64`) | `CodeWorks-Local-LLM-1.9.26-linux-x86_64.tar.gz` | 833.6 MiB (`874,139,275` B) | `f57963b9b5a35dcd96527c014c6758475bc69d3db7cd32b5cf7e32c4d564b929` | Unsigned archive (CNSA 2.0 model-pack verified) |
-| **Windows** (`x86_64`) | `CodeWorks-Local-LLM-1.9.26-windows-x86_64.zip` | 826.2 MiB (`866,295,460` B) | `387032413c95bd92388d05f0197ce4ad98e803b25354e60f854210dfd28a64f0` | Authenticode unsigned (PE W^X & CFG + CNSA 2.0 model pack) |
+| **macOS** (`arm64`) | `CodeWorks-1.9.33-macOS-arm64.dmg` | 882.8 MiB (`925,692,412` B) | `233659f7c2dc42a69aafaaf35a2f2120a59190a6ede7d2efeac379a155a297f6` | Developer ID signed, Apple notarized & stapled (`CodeWorks.app`, native smoke + Gemma 3 1B IT `Q4_0`) |
+| **Linux** (`x86_64`) | `CodeWorks-Desktop-1.9.33-linux-x86_64.tar.gz` | 28.0 MiB (`29,381,003` B) | `c4b8e8e4ba6a5c94edca38f04729e59723c7bdb4b95ee08d4f41c39575871224` | Unsigned tarball (`WebKit2GTK` + release manifest) |
+| **Linux** (`amd64` `.deb`) | `codeworks-desktop_1.9.33_amd64.deb` | 21.0 MiB (`22,071,240` B) | `44d96b857e40e50f95bd24686267f4bb8fb4892f32abfdf1c8cc0931295dbd54` | Unsigned `.deb` (`WebKit2GTK` + `xvfb` smoke tested) |
+| **Windows** (`x86_64`) | `CodeWorks-Desktop-1.9.33-windows-x86_64.zip` | 31.4 MiB (`32,901,210` B) | `dbbf43b4fd00a428a6e13747944adbb379722398172f03e0ec4b78e99b93cc24` | Authenticode unsigned (PE W^X & CFG + runtime verified) |
 
 Integrity check:
 ```sh
-shasum -a 256 -c SHA256SUMS.txt
+shasum -a 256 -c *.sha256
 ```
 
 ---
