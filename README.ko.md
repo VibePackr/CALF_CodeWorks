@@ -2,6 +2,8 @@
 
 [English](README.md) | **한국어**
 
+[제품 쇼케이스](https://lab.vibepackr.com/codeworks/) · [VibePackr 플랫폼](https://www.vibepackr.com/) · [라이브 PoC](https://poc.vibepackr.com/) · [사용·설치 가이드](https://www.vibepackr.com/guide/) · [14화 만화 안내](https://www.vibepackr.com/comic/) · [릴리스 (v1.9.33)](https://github.com/VibePakcr/CALF_CodeWorks/releases/tag/v1.9.33)
+
 `CALF CodeWorks`는 인터넷이 차단된 **폐쇄망(Air-Gapped) 및 오프라인 개발 환경**을 위해 설계된 순수 Rust 기반 Minimal-TCB 로컬 개발 환경(`calf-codeworks`)과 결정형 거버넌스·확장 샌드박스(`calf-govctl`, `cwext`, `calf-wasm-host`) 워크벤치입니다.
 
 이 GitHub 저장소는 **`CALF CodeWorks`의 공개 플러그인 SDK(`sdk/`)·문서(`docs/`)·오픈소스 고지(`THIRD_PARTY_NOTICES.ko.md`)** 만을 공개하며, 호스트·UI·거버넌스 엔진의 자체 소스코드는 포함하지 않습니다. 컴파일된 실행 바이너리는 **GitHub Releases (`v1.9.33`)** 에서 **macOS (`arm64`)**, **Linux (`x86_64` / `amd64`)**, **Windows (`x86_64`)** 대상으로 **Pure-Rust Minimal-TCB** (`CodeWorks-Local-*` / `codeworks-local_*`)와 **Tauri Desktop** (`CodeWorks-1.9.33-macOS-arm64.dmg`, `CodeWorks-Desktop-*` / `codeworks-desktop_*`) 에디션으로 분리 배포됩니다.
@@ -19,9 +21,9 @@
 
 ## 실행 화면 (Live Screenshots)
 
-### 1. 워크벤치 에디터 · 구조 트리 · 로컬 프리뷰
-![CALF CodeWorks Main Editor and Local Preview](docs/screenshots/codeworks-editor.png)
-- 좌측 프로젝트 파일 트리 및 심볼 구조(`Structure`), 중앙 소스 에디터(인라인 타입 힌트·미니맵), 우측 `Code Assistant` 및 실시간 `Local Preview` 화면입니다.
+### 1. 워크벤치 에디터 · 심볼 구조 트리 · Code Assistant
+![CALF CodeWorks Main Editor and Code Assistant](docs/screenshots/codeworks-editor.png)
+- 좌측 프로젝트 파일 트리 및 심볼 구조(`Structure`), 중앙 Rust 소스 에디터(`src/engine.rs`, 인라인 타입 힌트·미니맵), 우측 `Code Assistant`(`Context Help`, `Local Docs`, `AI Chat`)가 오프라인 결정형 모드로 동작하는 화면입니다.
 
 ### 2. Code Ontology 의존성·심볼 그래프
 ![CALF CodeWorks Code Ontology Graph](docs/screenshots/codeworks-ontology.png)
@@ -115,7 +117,7 @@ CodeWorks 플러그인은 권한과 실행 경계에 따라 3개 계층으로 �
 
 - **제로 Node / 제로 JIT 구조**: 호스트(`calf-codeworks`), 거버넌스 CLI(`calf-govctl`, `cwext`), Wasm 인터프리터(`calf-wasm-host`) 모두 순수 Rust 정적 바이너리이며 서드파티 `npm` 런타임 의존성은 `0`개입니다.
 - **메모리 실행 보호 (`W^X`)**: macOS Hardened Runtime(`allow-jit` 미부여), Linux `GNU_STACK RW` 확인, Windows PE W^X 및 Control Flow Guard(`/guard:cf`)가 적용됩니다.
-- **PQC 및 인증 표기 범위**: 하이브리드 서명 및 키 교환(`ML-DSA-87 + Ed25519`, `ML-KEM-1024 + X25519`)은 `CNSA 2.0 Algorithm-Aligned` 구현이며, `fips_140_3_validated` 상태는 현재 `false`입니다(향후 검증 모듈 교체 경계: `CryptoProvider`).
+- **PQC 및 인증 표기 범위**: 하이브리드 서명 및 키 교환(`ML-DSA-87 + Ed25519`, `ML-KEM-1024 + X25519`)은 일반 기업 및 비NSS(OMB M-26-15 위험평가 전환 경로) 기준의 알고리즘 정합 구현입니다. 현재 `fips_140_3_validated` 상태는 `false`이며, 이는 제3자 `FIPS 140-3` CMVP 모듈 인증 또는 국가안보시스템(NSS) `CNSA 2.0` 승인과 동일하지 않습니다(향후 검증 모듈 교체 경계: `CryptoProvider`).
 
 ---
 

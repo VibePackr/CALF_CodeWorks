@@ -2,6 +2,8 @@
 
 **English** | [한국어](README.ko.md)
 
+[Product Showcase](https://lab.vibepackr.com/codeworks/) · [VibePackr Platform](https://www.vibepackr.com/) · [Live PoC](https://poc.vibepackr.com/) · [Usage & Install Guide](https://www.vibepackr.com/guide/) · [14-Episode Comic](https://www.vibepackr.com/comic/) · [Releases (v1.9.33)](https://github.com/VibePakcr/CALF_CodeWorks/releases/tag/v1.9.33)
+
 `CALF CodeWorks` is a pure-Rust Minimal-TCB local development environment (`calf-codeworks`) paired with a deterministic governance and extension sandbox (`calf-govctl`, `cwext`, `calf-wasm-host`), built for **air-gapped and offline development environments**.
 
 This repository publishes only the **public Plugin SDK (`sdk/`), documentation (`docs/`), and open-source notices (`THIRD_PARTY_NOTICES.md`)** for `CALF CodeWorks`. Proprietary host, UI, and governance engine source code is not included in this repository. Prebuilt binaries are distributed via **GitHub Releases (`v1.9.33`)** in two clearly separated editions across **macOS (`arm64`)**, **Linux (`x86_64` / `amd64`)**, and **Windows (`x86_64`)**: **Pure-Rust Minimal-TCB** (`CodeWorks-Local-*` / `codeworks-local_*`) and **Tauri Desktop** (`CodeWorks-1.9.33-macOS-arm64.dmg`, `CodeWorks-Desktop-*` / `codeworks-desktop_*`).
@@ -19,9 +21,9 @@ This repository publishes only the **public Plugin SDK (`sdk/`), documentation (
 
 ## Live Screenshots
 
-### 1. Workbench Editor, Symbol Structure, and Local Preview
-![CALF CodeWorks Main Editor and Local Preview](docs/screenshots/codeworks-editor.png)
-- Integrates the workspace file tree and `Structure` symbol outline on the left, source editor with inline type hints and minimap in the center, and `Code Assistant` alongside `Local Preview` on the right.
+### 1. Workbench Editor, Symbol Structure, and Code Assistant
+![CALF CodeWorks Main Editor and Code Assistant](docs/screenshots/codeworks-editor.png)
+- Integrates the workspace file tree and `Structure` symbol outline on the left, source editor (`src/engine.rs`) with inline type hints and minimap in the center, and `Code Assistant` (`Context Help`, `Local Docs`, `AI Chat`) on the right in offline deterministic mode.
 
 ### 2. Code Ontology Dependency & Symbol Graph
 ![CALF CodeWorks Code Ontology Graph](docs/screenshots/codeworks-ontology.png)
@@ -115,7 +117,7 @@ CodeWorks isolates extensions across three tiers according to privilege and exec
 
 - **Zero Node / Zero JIT**: The host (`calf-codeworks`), governance CLIs (`calf-govctl`, `cwext`), and Wasm interpreter (`calf-wasm-host`) are compiled pure-Rust static binaries with `0` third-party `npm` runtime dependencies.
 - **Memory Execution Protection (`W^X`)**: macOS Hardened Runtime (without `allow-jit`), Linux `GNU_STACK RW` verification, and Windows PE W^X with Control Flow Guard (`/guard:cf`) are enforced.
-- **PQC & Certification Scope**: Hybrid signing and key encapsulation (`ML-DSA-87 + Ed25519`, `ML-KEM-1024 + X25519`) follow `CNSA 2.0 Algorithm-Aligned` specifications. Current `fips_140_3_validated` status is `false` (modular boundary reserved at `CryptoProvider`).
+- **PQC & Certification Scope**: Hybrid signing and key encapsulation (`ML-DSA-87 + Ed25519`, `ML-KEM-1024 + X25519`) follow algorithm-aligned specifications for general enterprise and non-NSS transition paths (OMB M-26-15 risk-assessed migration scope). Current `fips_140_3_validated` status is `false`, and this alignment is not equivalent to third-party `FIPS 140-3` CMVP module validation or National Security Systems (NSS) `CNSA 2.0` approval (modular boundary reserved at `CryptoProvider`).
 
 ---
 
