@@ -2,11 +2,16 @@
 
 [English](README.md) | **한국어**
 
-[제품 쇼케이스](https://lab.vibepackr.com/codeworks/) · [VibePackr 플랫폼](https://www.vibepackr.com/) · [라이브 PoC](https://poc.vibepackr.com/) · [사용·설치 가이드](https://www.vibepackr.com/guide/) · [14화 만화 안내](https://www.vibepackr.com/comic/) · [릴리스 (v1.9.33)](https://github.com/VibePakcr/CALF_CodeWorks/releases/tag/v1.9.33)
+[제품 쇼케이스](https://lab.vibepackr.com/codeworks/) · [VibePackr 플랫폼](https://www.vibepackr.com/) · [라이브 PoC](https://poc.vibepackr.com/) · [사용·설치 가이드](https://www.vibepackr.com/guide/) · [14화 만화 안내](https://www.vibepackr.com/comic/) · [릴리스 (v1.9.34)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.34)
 
 `CALF CodeWorks`는 인터넷이 차단된 **폐쇄망(Air-Gapped) 및 오프라인 개발 환경**을 위해 설계된 순수 Rust 기반 Minimal-TCB 로컬 개발 환경(`calf-codeworks`)과 결정형 거버넌스·확장 샌드박스(`calf-govctl`, `cwext`, `calf-wasm-host`) 워크벤치입니다.
 
-이 GitHub 저장소는 **`CALF CodeWorks`의 공개 플러그인 SDK(`sdk/`)·문서(`docs/`)·오픈소스 고지(`THIRD_PARTY_NOTICES.ko.md`)** 만을 공개하며, 호스트·UI·거버넌스 엔진의 자체 소스코드는 포함하지 않습니다. 컴파일된 실행 바이너리는 **GitHub Releases (`v1.9.33`)** 에서 **macOS (`arm64`)**, **Linux (`x86_64` / `amd64`)**, **Windows (`x86_64`)** 대상으로 **Pure-Rust Minimal-TCB** (`CodeWorks-Local-*` / `codeworks-local_*`)와 **Tauri Desktop** (`CodeWorks-1.9.33-macOS-arm64.dmg`, `CodeWorks-Desktop-*` / `codeworks-desktop_*`) 에디션으로 분리 배포됩니다.
+이 GitHub 저장소는 **`CALF CodeWorks`의 공개 플러그인 SDK(`sdk/`)·문서(`docs/`)·오픈소스 고지(`THIRD_PARTY_NOTICES.ko.md`)** 만을 공개하며, 호스트·UI·거버넌스 엔진의 자체 소스코드는 포함하지 않습니다. 컴파일된 실행 바이너리는 **GitHub Releases (`v1.9.34`)** 에서 **macOS (`arm64`)**, **Linux (`x86_64` / `amd64`)**, **Windows (`x86_64`)** 대상으로 **Pure-Rust Minimal-TCB** (`CodeWorks-Local-*` / `codeworks-local_*`)와 **Tauri Desktop** (`CodeWorks-1.9.34-macOS-arm64.dmg`, `CodeWorks-Desktop-*` / `codeworks-desktop_*`) 에디션으로 분리 배포됩니다.
+
+### `v1.9.34` 주요 변경 사항
+- **Code Ontology Module Flow**: Module Flow 레이아웃, 방향 전환, 노드 접기·펼치기, 이식용 JSON 내보내기를 추가했습니다.
+- **루프백 LLM 및 QEaaS 보강**: 루프백 `openai-chat` 라우팅과 추론 스트림 처리를 보강하고 QEaaS v2/v3 영수증 및 `federal_v3` 구성을 지원합니다.
+- **교차 플랫폼 데스크톱 및 호스트 검증**: Linux·Windows 번들 웹뷰 부모 프로세스 검증(`launched_by_bundled_webview_shell`), Linux `rfd` `gtk3` 백엔드, Windows 드라이브 문자 프레임 파싱 및 `.exe`/`python.exe` 탐색을 반영하고 두 에디션 모두 CI 검증을 완료했습니다.
 
 ---
 
@@ -35,29 +40,29 @@
 
 ---
 
-## 다운로드 (`v1.9.33` 릴리스 — Minimal-TCB · Tauri Desktop 분리 배포)
+## 다운로드 (`v1.9.34` 릴리스 — Minimal-TCB · Tauri Desktop 분리 배포)
 
-모든 배포 패키지, SHA-256/384/512 체크섬, PQC 앵커 `.release-manifest.json`, CycloneDX/SPDX SBOM은 [GitHub Releases (`v1.9.33`)](https://github.com/VibePakcr/CALF_CodeWorks/releases/tag/v1.9.33)에서 내려받을 수 있습니다.
+모든 배포 패키지, SHA-256/384/512 체크섬, PQC 앵커 `.release-manifest.json`, CycloneDX/SPDX SBOM은 [GitHub Releases (`v1.9.34`)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.34)에서 내려받을 수 있습니다.
 
 ### 1) Pure-Rust Minimal-TCB (`Node 0 B` · `Tauri 0 B` · `JIT 0 B`)
 Tauri·Node.js·JIT RWX 없이 순수 Rust 호스트(`calf-codeworks`)와 격리 브라우저 셸로 동작하는 Minimal-TCB 에디션입니다. macOS 패키지는 봉인된 `Gemma 3 1B IT (Q4_0)` 가중치·`calf-infer`(서명 후 재해시된 `calf-infer.sha256` 포함)와 `codeworks-minimal-tcb.{cdx,spdx,sbom-manifest}.json`을 함께 제공합니다. Linux/Windows는 경량 `Core` 호스트(`--model-dir`, 루프백 추론, Agent CLI, Tier 3 브리지 연동 가능)로 배포됩니다.
 
 | OS / 아키텍처 | 파일명 | 크기 | SHA-256 | 서명 · 검증 상태 |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-Local-1.9.33-macOS-arm64.dmg` | 882.3 MiB (`925,200,536` B) | `86cf1bca8273bb5342f5fca7a601c3fa8d06250c4f5e3482b11e4092650be88b` | Developer ID 서명, Apple 공증·티켓 첨부 (`CodeWorks Local.app`, Gemma 3 1B IT `Q4_0`) |
-| **Linux** (`x86_64`) | `CodeWorks-Local-1.9.33-linux-x86_64.tar.gz` | 26.1 MiB (`27,324,364` B) | `2fce7d94758ef8d6e793ce30900147caeda7f8406076bb9f33bf08dc89aec1dd` | Unsigned tarball (PQC 앵커 릴리즈 매니페스트, `bwrap` 검증) |
-| **Linux** (`amd64` `.deb`) | `codeworks-local_1.9.33_amd64.deb` | 19.6 MiB (`20,525,888` B) | `7c818049f7e58608919356ab11af2ff3983ef1400c9c3ddbc7089dba33da56ce` | Unsigned `.deb` 패키지 |
-| **Windows** (`x86_64`) | `CodeWorks-Local-1.9.33-windows-x86_64.zip` | 29.3 MiB (`30,674,760` B) | `faabb6f46fb57ff7aa71968fb0de4359d095d0d2d257f971bb32f58f157c62a1` | Authenticode unsigned (PE W^X & CFG + 런타임 검증) |
+| **macOS** (`arm64`) | `CodeWorks-Local-1.9.34-macOS-arm64.dmg` | 883.4 MiB (`926,307,150` B) | `4a7a685a6f6e4a5be44aa5f586f5e6459efb4e1c33d601f6d5f6aeb134ea2d12` | Developer ID 서명, Apple 공증·티켓 첨부 (`CodeWorks Local.app`, Gemma 3 1B IT `Q4_0`) |
+| **Linux** (`x86_64`) | `CodeWorks-Local-1.9.34-linux-x86_64.tar.gz` | 26.2 MiB (`27,506,551` B) | `57ca72f105265013b6b93fdf9b100df3d9dadf45210f16292be6daa502bca246` | Unsigned tarball (PQC 앵커 릴리즈 매니페스트, `bwrap` 검증) |
+| **Linux** (`amd64` `.deb`) | `codeworks-local_1.9.34_amd64.deb` | 19.7 MiB (`20,621,948` B) | `de2e86249d7cfd53eb5117408961f7fb9dd7acf71fa680f7cdf8b1e5e027a6bf` | Unsigned `.deb` 패키지 |
+| **Windows** (`x86_64`) | `CodeWorks-Local-1.9.34-windows-x86_64.zip` | 26.4 MiB (`27,652,074` B) | `0f83661d8fb56e1e47611b54295e5ee85866cefce28b95fbff4e3e0b1248084b` | Authenticode unsigned (PE W^X & CFG + 런타임 검증) |
 
 ### 2) Tauri Desktop (`CodeWorks.app` / `codeworks-desktop` + Pure-Rust 호스트)
 네이티브 OS WebView 셸(`calf-codeworks-desktop`, 네이티브 메뉴바 및 업데이트 기능 포함)과 순수 Rust 호스트(`calf-codeworks`)를 결합한 데스크톱 에디션입니다. macOS 패키지는 봉인된 `Gemma 3 1B IT (Q4_0)` 및 `codeworks.{cdx,spdx,sbom-manifest}.json`을 포함합니다.
 
 | OS / 아키텍처 | 파일명 | 크기 | SHA-256 | 서명 · 검증 상태 |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-1.9.33-macOS-arm64.dmg` | 882.8 MiB (`925,692,412` B) | `233659f7c2dc42a69aafaaf35a2f2120a59190a6ede7d2efeac379a155a297f6` | Developer ID 서명, Apple 공증·티켓 첨부 (`CodeWorks.app`, 네이티브 스모크 + Gemma 3 1B IT `Q4_0`) |
-| **Linux** (`x86_64`) | `CodeWorks-Desktop-1.9.33-linux-x86_64.tar.gz` | 28.0 MiB (`29,381,003` B) | `c4b8e8e4ba6a5c94edca38f04729e59723c7bdb4b95ee08d4f41c39575871224` | Unsigned tarball (`WebKit2GTK` + 릴리즈 매니페스트) |
-| **Linux** (`amd64` `.deb`) | `codeworks-desktop_1.9.33_amd64.deb` | 21.0 MiB (`22,071,240` B) | `44d96b857e40e50f95bd24686267f4bb8fb4892f32abfdf1c8cc0931295dbd54` | Unsigned `.deb` (`WebKit2GTK` + `xvfb` 스모크 검증) |
-| **Windows** (`x86_64`) | `CodeWorks-Desktop-1.9.33-windows-x86_64.zip` | 31.4 MiB (`32,901,210` B) | `dbbf43b4fd00a428a6e13747944adbb379722398172f03e0ec4b78e99b93cc24` | Authenticode unsigned (PE W^X & CFG + 런타임 검증) |
+| **macOS** (`arm64`) | `CodeWorks-1.9.34-macOS-arm64.dmg` | 885.4 MiB (`928,447,778` B) | `e4e02dc82051664ca570c107a3746320d8f9aa41f13c14e2d3b492400fe8ce0b` | Developer ID 서명, Apple 공증·티켓 첨부 (`CodeWorks.app`, 네이티브 스모크 + Gemma 3 1B IT `Q4_0`) |
+| **Linux** (`x86_64`) | `CodeWorks-Desktop-1.9.34-linux-x86_64.tar.gz` | 28.2 MiB (`29,554,709` B) | `fe719dceb36ea9d77c239dc227aeea3af3cdaa4a0e878216eb64f6a226406d1d` | Unsigned tarball (`WebKit2GTK` + 릴리즈 매니페스트) |
+| **Linux** (`amd64` `.deb`) | `codeworks-desktop_1.9.34_amd64.deb` | 21.1 MiB (`22,136,488` B) | `e686aa99d797ea0e1a10697355007df48445a48250226364845e9c9604074611` | Unsigned `.deb` (`WebKit2GTK` + `xvfb` 스모크 검증) |
+| **Windows** (`x86_64`) | `CodeWorks-Desktop-1.9.34-windows-x86_64.zip` | 28.5 MiB (`29,871,752` B) | `cf7e89c396e693c88f92670ce5c5edd3f8361457e5710bac12ddd00b611b2c61` | Authenticode unsigned (PE W^X & CFG + 런타임 검증) |
 
 무결성 검증:
 ```sh
@@ -108,7 +113,7 @@ CodeWorks 플러그인은 권한과 실행 경계에 따라 3개 계층으로 �
 
 ### 개발자 참여 방법
 - **Pull Request**: `sdk/examples/` 하위 신규 확장 매니페스트 예제 추가, 스키마 검증 보완, SDK 문서 개선에 기여할 수 있습니다(공개 SDK 저장소 기여분에는 `MIT OR Apache-2.0` 라이선스가 적용됩니다).
-- **Issues (`https://github.com/VibePakcr/CALF_CodeWorks/issues`)**: 필요한 `host-workspace` / `host-ui` / `host-http` WIT 인터페이스, 신규 언어·디버거·MCP 브리지 요구사항, 폐쇄망 환경 호환성 이슈를 제보해 주시기 바랍니다.
+- **Issues (`https://github.com/VibePackr/CALF_CodeWorks/issues`)**: 필요한 `host-workspace` / `host-ui` / `host-http` WIT 인터페이스, 신규 언어·디버거·MCP 브리지 요구사항, 폐쇄망 환경 호환성 이슈를 제보해 주시기 바랍니다.
 - **확장 및 폐쇄망 운용 사례 공유**: 자체 제작한 `.cwext` 매니페스트 예제나 폐쇄망 운용 구성을 공유하면 SDK 호환성 검증과 공식 레퍼런스 문서에 반영할 수 있습니다.
 
 ---
