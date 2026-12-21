@@ -52,6 +52,13 @@ Core 에디션 바이너리에는 다음 Rust 오픈소스 크레이트가 정�
 ### 2.4 `codeworks-count`
 - **직접 의존 크레이트**: `regex` (`=1.12.4`), `serde_json` (`=1.0.150`) — `MIT OR Apache-2.0` (`Cargo.lock` 외부 `15`개)
 
+### 2.5 `calf-codeworks-desktop` (Tauri Desktop 셸 에디션)
+- **`Cargo.lock` 전이 의존성 포함 전체 외부 크레이트**: `412`개 (`CodeWorks-1.9.34-macOS-arm64.dmg` / `CodeWorks-Desktop-*`에 포함, Minimal-TCB 패키지에는 미포함)
+
+### 2.6 `v1.9.34` SBOM 중복 제거 총계
+- **Minimal-TCB SBOM (`codeworks-minimal-tcb.{cdx,spdx}.json`)**: Rust 크레이트 `283`개 (번들 바이너리·ML 모델·CBOM 포함 총 `306`개 컴포넌트)
+- **Tauri Desktop SBOM (`codeworks.{cdx,spdx}.json`)**: Rust 크레이트 `575`개 (Tauri 데스크톱 셸·번들 바이너리·ML 모델·CBOM 포함 총 `599`개 컴포넌트)
+
 ---
 
 ## 3. Local-LLM Edition (`local-llm`) 추가 구성 요소

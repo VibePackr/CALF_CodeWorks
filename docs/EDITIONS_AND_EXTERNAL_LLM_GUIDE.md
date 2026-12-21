@@ -25,13 +25,13 @@ Each release archive (`macOS .dmg`, `Linux .tar.gz`, `Windows .zip`) ships `calf
 - **macOS**: Open the `.dmg` and copy the `.app` bundle into `Applications`.
 - **Linux**: Extract the `.tar.gz` and run `./bin/calf-codeworks`; adjacent `share/CodeWorksEditor/` and `share/CodeWorksModel/` (Local-LLM) directories are detected automatically.
   ```sh
-  tar -xzf CodeWorks-Local-1.9.33-linux-x86_64.tar.gz
+  tar -xzf CodeWorks-Local-1.9.34-linux-x86_64.tar.gz
   cd codeworks-*
   ./bin/calf-codeworks --projects-dir ~/CodeWorksProjects --listen 127.0.0.1:4178
   ```
 - **Windows**: Extract the `.zip` archive and launch `bin\calf-codeworks.exe`.
   ```powershell
-  Expand-Archive CodeWorks-Local-1.9.33-windows-x86_64.zip -DestinationPath .\CodeWorks
+  Expand-Archive CodeWorks-Local-1.9.34-windows-x86_64.zip -DestinationPath .\CodeWorks
   .\CodeWorks\bin\calf-codeworks.exe --projects-dir $HOME\CodeWorksProjects --listen 127.0.0.1:4178
   ```
 

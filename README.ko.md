@@ -49,20 +49,20 @@ Tauri·Node.js·JIT RWX 없이 순수 Rust 호스트(`calf-codeworks`)와 격리
 
 | OS / 아키텍처 | 파일명 | 크기 | SHA-256 | 서명 · 검증 상태 |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-Local-1.9.34-macOS-arm64.dmg` | 883.4 MiB (`926,307,150` B) | `4a7a685a6f6e4a5be44aa5f586f5e6459efb4e1c33d601f6d5f6aeb134ea2d12` | Developer ID 서명, Apple 공증·티켓 첨부 (`CodeWorks Local.app`, Gemma 3 1B IT `Q4_0`) |
-| **Linux** (`x86_64`) | `CodeWorks-Local-1.9.34-linux-x86_64.tar.gz` | 26.2 MiB (`27,506,551` B) | `57ca72f105265013b6b93fdf9b100df3d9dadf45210f16292be6daa502bca246` | Unsigned tarball (PQC 앵커 릴리즈 매니페스트, `bwrap` 검증) |
-| **Linux** (`amd64` `.deb`) | `codeworks-local_1.9.34_amd64.deb` | 19.7 MiB (`20,621,948` B) | `de2e86249d7cfd53eb5117408961f7fb9dd7acf71fa680f7cdf8b1e5e027a6bf` | Unsigned `.deb` 패키지 |
-| **Windows** (`x86_64`) | `CodeWorks-Local-1.9.34-windows-x86_64.zip` | 26.4 MiB (`27,652,074` B) | `0f83661d8fb56e1e47611b54295e5ee85866cefce28b95fbff4e3e0b1248084b` | Authenticode unsigned (PE W^X & CFG + 런타임 검증) |
+| **macOS** (`arm64`) | `CodeWorks-Local-1.9.34-macOS-arm64.dmg` | 883.4 MiB (`926,354,878` B) | `cdb23eec4ba527cbc4733a01f68f0eccee74a15a25cd763133a4c29fe9f97cc5` | Developer ID 서명, Apple 공증·티켓 첨부 (`CodeWorks Local.app`, Gemma 3 1B IT `Q4_0`, PQC 앵커 매니페스트·SBOM) |
+| **Linux** (`x86_64`) | `CodeWorks-Local-1.9.34-linux-x86_64.tar.gz` | 26.2 MiB (`27,506,688` B) | `208cf8d69a2278ca7704dc680c4d8ae7dbe04c96eb49b7c8e4a56ad204b2505d` | Unsigned tarball (PQC 앵커 릴리즈 매니페스트, `bwrap` 검증) |
+| **Linux** (`amd64` `.deb`) | `codeworks-local_1.9.34_amd64.deb` | 19.7 MiB (`20,621,836` B) | `c913345a32721a6b37f0c649d66db244d915447fb94be2bb442c77d7c0702cb8` | Unsigned `.deb` 패키지 |
+| **Windows** (`x86_64`) | `CodeWorks-Local-1.9.34-windows-x86_64.zip` | 26.4 MiB (`27,651,551` B) | `6ccb771ab650afa047bcf4ce6bf6473fa122fbfcf29da133e731178581f2a9c8` | Authenticode unsigned (PE W^X & CFG + 런타임 검증) |
 
 ### 2) Tauri Desktop (`CodeWorks.app` / `codeworks-desktop` + Pure-Rust 호스트)
 네이티브 OS WebView 셸(`calf-codeworks-desktop`, 네이티브 메뉴바 및 업데이트 기능 포함)과 순수 Rust 호스트(`calf-codeworks`)를 결합한 데스크톱 에디션입니다. macOS 패키지는 봉인된 `Gemma 3 1B IT (Q4_0)` 및 `codeworks.{cdx,spdx,sbom-manifest}.json`을 포함합니다.
 
 | OS / 아키텍처 | 파일명 | 크기 | SHA-256 | 서명 · 검증 상태 |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-1.9.34-macOS-arm64.dmg` | 885.4 MiB (`928,447,778` B) | `e4e02dc82051664ca570c107a3746320d8f9aa41f13c14e2d3b492400fe8ce0b` | Developer ID 서명, Apple 공증·티켓 첨부 (`CodeWorks.app`, 네이티브 스모크 + Gemma 3 1B IT `Q4_0`) |
-| **Linux** (`x86_64`) | `CodeWorks-Desktop-1.9.34-linux-x86_64.tar.gz` | 28.2 MiB (`29,554,709` B) | `fe719dceb36ea9d77c239dc227aeea3af3cdaa4a0e878216eb64f6a226406d1d` | Unsigned tarball (`WebKit2GTK` + 릴리즈 매니페스트) |
-| **Linux** (`amd64` `.deb`) | `codeworks-desktop_1.9.34_amd64.deb` | 21.1 MiB (`22,136,488` B) | `e686aa99d797ea0e1a10697355007df48445a48250226364845e9c9604074611` | Unsigned `.deb` (`WebKit2GTK` + `xvfb` 스모크 검증) |
-| **Windows** (`x86_64`) | `CodeWorks-Desktop-1.9.34-windows-x86_64.zip` | 28.5 MiB (`29,871,752` B) | `cf7e89c396e693c88f92670ce5c5edd3f8361457e5710bac12ddd00b611b2c61` | Authenticode unsigned (PE W^X & CFG + 런타임 검증) |
+| **macOS** (`arm64`) | `CodeWorks-1.9.34-macOS-arm64.dmg` | 885.3 MiB (`928,341,733` B) | `873d4c3f412215ab28778be28c04b4a6b74a149a7b3254784172fae07fa198e8` | Developer ID 서명, Apple 공증·티켓 첨부 (`CodeWorks.app`, PQC 앵커 매니페스트·SBOM, Gemma 3 1B IT `Q4_0`) |
+| **Linux** (`x86_64`) | `CodeWorks-Desktop-1.9.34-linux-x86_64.tar.gz` | 28.2 MiB (`29,554,806` B) | `4cb155bebe79686a3e0801c23ce6fbcafd681080bcb433bba8c2ce40d6f6c254` | Unsigned tarball (`WebKit2GTK` + PQC 앵커 릴리즈 매니페스트) |
+| **Linux** (`amd64` `.deb`) | `codeworks-desktop_1.9.34_amd64.deb` | 21.1 MiB (`22,134,664` B) | `1d63306678ab286cc0b5592db3204365715225eac1556fff7e6c00bad2cfbbfe` | Unsigned `.deb` (`WebKit2GTK` + `xvfb` 스모크 검증) |
+| **Windows** (`x86_64`) | `CodeWorks-Desktop-1.9.34-windows-x86_64.zip` | 28.5 MiB (`29,871,228` B) | `e740f6328faf3775e8c8ab3e03d00b6515367cd1bd9d2556bf7050a6c96abfcd` | Authenticode unsigned (PE W^X & CFG + 런타임 검증) |
 
 무결성 검증:
 ```sh
