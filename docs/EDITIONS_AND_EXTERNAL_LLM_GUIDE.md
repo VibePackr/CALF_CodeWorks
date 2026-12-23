@@ -25,13 +25,13 @@ Each release archive (`macOS .dmg`, `Linux .tar.gz`, `Windows .zip`) ships `calf
 - **macOS**: Open the `.dmg` and copy the `.app` bundle into `Applications`.
 - **Linux**: Extract the `.tar.gz` and run `./bin/calf-codeworks`; adjacent `share/CodeWorksEditor/` and `share/CodeWorksModel/` (Local-LLM) directories are detected automatically.
   ```sh
-  tar -xzf CodeWorks-Local-1.9.34-linux-x86_64.tar.gz
+  tar -xzf CodeWorks-Local-1.9.35-linux-x86_64.tar.gz
   cd codeworks-*
   ./bin/calf-codeworks --projects-dir ~/CodeWorksProjects --listen 127.0.0.1:4178
   ```
 - **Windows**: Extract the `.zip` archive and launch `bin\calf-codeworks.exe`.
   ```powershell
-  Expand-Archive CodeWorks-Local-1.9.34-windows-x86_64.zip -DestinationPath .\CodeWorks
+  Expand-Archive CodeWorks-Local-1.9.35-windows-x86_64.zip -DestinationPath .\CodeWorks
   .\CodeWorks\bin\calf-codeworks.exe --projects-dir $HOME\CodeWorksProjects --listen 127.0.0.1:4178
   ```
 
@@ -92,3 +92,15 @@ calf-codeworks \
 ```
 
 - `calf-codeworks` fails closed by default and refuses unverified model packs when `--model-pqc-pubkey` is absent.
+
+---
+
+## 4. Headless Semantic & Formal Ontology CLI (`v1.9.35`)
+
+`calf-codeworks cli` exposes the Zero-Network OS-sandboxed LSP 3.17 semantic engine and OWL 2 RL / SHACL formal ontology engine without launching a web server or GUI (`diskMutations: 0`, `grantsExecutionAuthority: false`):
+
+```sh
+calf-codeworks cli doctor --workspace <DIR>
+calf-codeworks cli ontology summary|reason|query|impact|what-if|guardrails|export-rdf|fuse --workspace <DIR>
+calf-codeworks cli semantic status|hover|definition|references|rename|code-actions|batch --workspace <DIR>
+```

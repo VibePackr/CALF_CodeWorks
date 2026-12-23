@@ -14,7 +14,7 @@ Instead of a single shared Node.js Extension Host with unrestricted filesystem a
 |---|---|---|---|
 | **Tier 1 (Declarative JSON)** | Host UI data layer | Grammars, completions, snippets, regex diagnostics, command templates | Zero code execution (`calf.extension.v2` schema validation) |
 | **Tier 2 (Zero-JIT Wasm)** | Zone 3 separate process (`calf-wasm-host`) | AST/code transforms, formatters, linters, parsers, declarative reports | Pure-Rust Zero-JIT Wasm MVP (`0` JIT RWX), `fuelLimit`, `memoryLimitMb`, `idleUnloadMs`, WIT contract (`calf:codeworks@1.0.0`) |
-| **Tier 3 (OS-Sandboxed Bridge)** | Zone 3 OS-sandboxed child process | `LSP` (`rust-analyzer`, `pyright`), `MCP` tool servers, `DAP` debug adapters | macOS `sandbox-exec` / Linux `bwrap --unshare-net` / Windows Job Object, Zero-Network (`plugin-zero-net`), read-only workspace, SHA-256 pin + `O_NOFOLLOW` |
+| **Tier 3 (OS-Sandboxed Bridge)** | Zone 3 OS-sandboxed child process | `LSP` (`rust-analyzer`, `clangd`, `gopls`, `pyright`, etc.), `MCP` tool servers, `DAP` debug adapters | macOS `sandbox-exec` / Linux `bwrap --unshare-net` / Windows Win32 AppContainer + Job Object, Zero-Network (`plugin-zero-net`), read-only workspace, SHA-256 pin + `O_NOFOLLOW` |
 
 **Direct workspace disk writes by plugins are disallowed across all tiers.** Edit proposals pass through the host **Diff Proposal Gate** for user review and application.
 

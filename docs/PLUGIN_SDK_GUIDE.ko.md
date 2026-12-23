@@ -14,7 +14,7 @@
 |---|---|---|---|
 | **Tier 1 (Declarative JSON)** | 호스트 UI 데이터 레이어 | 문법 규칙, 자동완성, 스니펫, 정규식 진단, 명령 템플릿 | 코드 실행 없음 (`calf.extension.v2` 스키마 검증) |
 | **Tier 2 (Zero-JIT Wasm)** | Zone 3 별도 프로세스 (`calf-wasm-host`) | 코드 변환, 포맷터, 린터, 파서, 선언형 리포트 생성 | 순수 Rust Zero-JIT Wasm MVP(`0` JIT RWX), 연료 상한(`fuelLimit`), 메모리 상한(`memoryLimitMb`), 유휴 언로드(`idleUnloadMs`), WIT 계약(`calf:codeworks@1.0.0`) |
-| **Tier 3 (OS-Sandboxed Bridge)** | Zone 3 OS 샌드박스 자식 프로세스 | `LSP` (`rust-analyzer`, `pyright`), `MCP` 도구 서버, `DAP` 디버거 어댑터 | macOS `sandbox-exec` / Linux `bwrap --unshare-net` / Windows Job Object, Zero-Network(`plugin-zero-net`), 읽기 전용 워크스페이스, SHA-256 핀 + `O_NOFOLLOW` |
+| **Tier 3 (OS-Sandboxed Bridge)** | Zone 3 OS 샌드박스 자식 프로세스 | `LSP` (`rust-analyzer`, `clangd`, `gopls`, `pyright` 등), `MCP` 도구 서버, `DAP` 디버거 어댑터 | macOS `sandbox-exec` / Linux `bwrap --unshare-net` / Windows Win32 AppContainer + Job Object, Zero-Network(`plugin-zero-net`), 읽기 전용 워크스페이스, SHA-256 핀 + `O_NOFOLLOW` |
 
 모든 계층에서 **플러그인의 워크스페이스 직접 디스크 쓰기는 허용되지 않습니다.** 수정 제안은 호스트의 **Diff Proposal Gate**를 거쳐 사용자가 검토·적용합니다.
 

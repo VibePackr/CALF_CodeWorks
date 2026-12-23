@@ -2,16 +2,17 @@
 
 **English** | [한국어](README.ko.md)
 
-[Product Showcase](https://lab.vibepackr.com/codeworks/) · [VibePackr Platform](https://www.vibepackr.com/) · [Live PoC](https://poc.vibepackr.com/) · [Usage & Install Guide](https://www.vibepackr.com/guide/) · [14-Episode Comic](https://www.vibepackr.com/comic/) · [Releases (v1.9.34)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.34)
+[Product Showcase](https://lab.vibepackr.com/codeworks/) · [VibePackr Platform](https://www.vibepackr.com/) · [Live PoC](https://poc.vibepackr.com/) · [Usage & Install Guide](https://www.vibepackr.com/guide/) · [14-Episode Comic](https://www.vibepackr.com/comic/) · [Releases (v1.9.35)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.35)
 
 `CALF CodeWorks` is a pure-Rust Minimal-TCB local development environment (`calf-codeworks`) paired with a deterministic governance and extension sandbox (`calf-govctl`, `cwext`, `calf-wasm-host`), built for **air-gapped and offline development environments**.
 
-This repository publishes only the **public Plugin SDK (`sdk/`), documentation (`docs/`), and open-source notices (`THIRD_PARTY_NOTICES.md`)** for `CALF CodeWorks`. Proprietary host, UI, and governance engine source code is not included in this repository. Prebuilt binaries are distributed via **GitHub Releases (`v1.9.34`)** in two clearly separated editions across **macOS (`arm64`)**, **Linux (`x86_64` / `amd64`)**, and **Windows (`x86_64`)**: **Pure-Rust Minimal-TCB** (`CodeWorks-Local-*` / `codeworks-local_*`) and **Tauri Desktop** (`CodeWorks-1.9.34-macOS-arm64.dmg`, `CodeWorks-Desktop-*` / `codeworks-desktop_*`).
+This repository publishes only the **public Plugin SDK (`sdk/`), documentation (`docs/`), and open-source notices (`THIRD_PARTY_NOTICES.md`)** for `CALF CodeWorks`. Proprietary host, UI, and governance engine source code is not included in this repository. Prebuilt binaries are distributed via **GitHub Releases (`v1.9.35`)** in two clearly separated editions across **macOS (`arm64`)**, **Linux (`x86_64` / `amd64`)**, and **Windows (`x86_64`)**: **Pure-Rust Minimal-TCB** (`CodeWorks-Local-*` / `codeworks-local_*`) and **Tauri Desktop** (`CodeWorks-1.9.35-macOS-arm64.dmg`, `CodeWorks-Desktop-*` / `codeworks-desktop_*`).
 
-### What's New in `v1.9.34`
-- **Code Ontology Module Flow**: Added Module Flow layout, orientation toggle, node collapse/expand, and portable JSON export.
-- **Loopback LLM & QEaaS Hardening**: Hardened loopback `openai-chat` routing and reasoning stream handling; added QEaaS v2/v3 receipt and `federal_v3` support.
-- **Cross-Platform Desktop & Host Verification**: Added Linux/Windows bundled webview parent verification (`launched_by_bundled_webview_shell`), Linux `rfd` `gtk3` backend, Windows drive-letter frame parsing and `.exe`/`python.exe` resolution, and verified both `Minimal-TCB` and `Tauri Desktop` editions in CI.
+### What's New in `v1.9.35`
+- **Zero-Network OS-Sandboxed LSP 3.17 Semantic & Refactoring Engine (Phase 1)**: Connects language servers across 11 language profiles (`rust`, `go`, `python`, `java`, `csharp`, `c`, `cpp`, `typescript`, `javascript`, `kotlin`, `sql`) inside the OS-sandboxed `Zero-Network` `PluginSupervisor` (`O_NOFOLLOW`, SHA-256 binary pinning). Mutating operations (`rename`, `codeActions`, `preview_workspace_edit`) produce in-memory unified diffs paired with formal ontology What-If checks (`diskMutations: 0`) and hand off proposals to `ProposalIntakeQueue`.
+- **Headless Semantic + Formal Ontology CLI (Phase 2)**: Added `calf-codeworks cli doctor|ontology|semantic|batch` with NDJSON `semantic batch` session reuse, warmup retries, PowerShell UTF-8 BOM handling, and read-only enforcement (`diskMutations: 0`, `grantsExecutionAuthority: false`).
+- **Multi-Language Structural CST & LSP-to-OWL ABox Fusion (Phase 3)**: Extended structural extraction for Go, Java, C#, Kotlin, C/C++, and SQL; integrated OWL 2 RL reasoning (25 classes, 13 properties, 4 property chains, 10 axioms), 5 SHACL shapes, Tarjan SCC cycle detection, What-If simulation, RDF export (JSON-LD / Turtle), and `ontology fuse` (LSP call hierarchy fused into the formal ontology).
+- **3-OS Live Sandbox Verification**: Verified Zero-Network LSP execution and `ontology fuse` (`diskMutations: 0`) on macOS (`sandbox-exec`: `rust-analyzer` + `clangd`), Linux (`bubblewrap --unshare-net`: `rust-analyzer`), and Windows 11 Console Session 1 (Win32 AppContainer + Job Object: `rust-analyzer` with verbatim `\\?\` URI normalization and `scratch_dir` confinement).
 
 ---
 
@@ -19,7 +20,7 @@ This repository publishes only the **public Plugin SDK (`sdk/`), documentation (
 
 - **Full Offline Execution**: Runs on air-gapped workstations from a single self-contained archive with no external internet access, cloud APIs, CDNs, third-party `npm` runtime dependencies (`0`), Node.js, Electron, Tauri, or JIT execution.
 - **Offline AI Inference Options**: The `Local-LLM` edition bundles sealed `Gemma 3 1B IT (Q4_0)` `.gguf` weights and `calf-infer` for local inference without outbound traffic. The `Core` edition supports loopback inference servers (`127.0.0.1` / `[::1]` only), local Agent CLIs, and post-install mounting of CNSA 2.0 hybrid-signed internal `.gguf` model packs (`--model-dir`).
-- **Network Isolation & Write Control**: Tier 3 `LSP`/`MCP`/`DAP` bridges run inside the default `Zero-Network` (`plugin-zero-net`) OS sandbox (macOS `sandbox-exec`, Linux `bwrap --unshare-net`, Windows Job Object). No plugin or AI suggestion can write directly to workspace files; edits pass through the host `Diff Proposal Gate` for explicit user review.
+- **Network Isolation & Write Control**: Tier 3 `LSP`/`MCP`/`DAP` bridges run inside the default `Zero-Network` (`plugin-zero-net`) OS sandbox (macOS `sandbox-exec`, Linux `bwrap --unshare-net`, Windows Win32 AppContainer + Job Object). No plugin, LSP refactoring, or AI suggestion can write directly to workspace files; edits pass through the host `Diff Proposal Gate` (`diskMutations: 0`) for explicit user review.
 - **Offline Integrity Verification**: CNSA 2.0 hybrid signature verification for model packs and `.cwext` plugins (`calf-govctl`, `cwext`) and archive `SHA256SUMS.txt` checks complete locally without online certificate authorities.
 
 ---
@@ -30,39 +31,43 @@ This repository publishes only the **public Plugin SDK (`sdk/`), documentation (
 ![CALF CodeWorks Main Editor and Code Assistant](docs/screenshots/codeworks-editor.png)
 - Integrates the workspace file tree and `Structure` symbol outline on the left, source editor (`src/engine.rs`) with inline type hints and minimap in the center, and `Code Assistant` (`Context Help`, `Local Docs`, `AI Chat`) on the right in offline deterministic mode.
 
-### 2. Code Ontology Dependency & Symbol Graph
+### 2. Formal Code Ontology (OWL 2 RL / SHACL) & Module Flow
 ![CALF CodeWorks Code Ontology Graph](docs/screenshots/codeworks-ontology.png)
-- Renders an offline static graph of `IMPORTS` and `DEFINES` edges across files, modules, and symbols, including cycle detection.
+- Renders an offline static and fused dependency graph across files, modules, and symbols alongside the `Formal / What-If` panel (OWL 2 RL reasoning, SHACL shapes, Tarjan SCC cycle detection, and Module Flow).
 
-### 3. Declarative Extensions (Built-in Power Packs) & SDK Governance
+### 3. Zero-Network LSP Semantic Query & In-Memory Diff Preview
+![CALF CodeWorks Semantic LSP and Diff Preview](docs/screenshots/codeworks-semantic-diff.png)
+- Displays live OS-sandboxed LSP profile status, SHA-256 binary pinning, and in-memory `rename` unified diff previews paired with ontology What-If checks (`diskMutations: 0`).
+
+### 4. Declarative Extensions (Built-in Power Packs) & SDK Governance
 ![CALF CodeWorks Built-in Power Packs](docs/screenshots/codeworks-extensions.png)
 - Displays `calf.extension.v1` / `calf.extension.v2` declarative language and diagnostic packs alongside capability boundaries (`Diff Proposal Gate`, Zero-JIT Wasm, OS-sandboxed bridges).
 
 ---
 
-## Downloads (`v1.9.34` Release — Separated Minimal-TCB & Tauri Desktop)
+## Downloads (`v1.9.35` Release — Separated Minimal-TCB & Tauri Desktop)
 
-All release archives, SHA-256/384/512 checksums, PQC-anchored `.release-manifest.json` files, and CycloneDX/SPDX SBOMs are distributed on [GitHub Releases (`v1.9.34`)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.34).
+All release archives, SHA-256/384/512 checksums, PQC-anchored `.release-manifest.json` files, and CycloneDX/SPDX SBOMs are distributed on [GitHub Releases (`v1.9.35`)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.35).
 
 ### 1) Pure-Rust Minimal-TCB (`Node 0 B` · `Tauri 0 B` · `JIT 0 B`)
 Zero-Tauri pure-Rust host (`calf-codeworks`), zero Node.js, zero JIT RWX. Uses an isolated ephemeral browser shell on macOS/Linux/Windows. macOS includes sealed `Gemma 3 1B IT (Q4_0)` weights + `calf-infer` (regenerated post-sign `calf-infer.sha256`), accompanied by `codeworks-minimal-tcb.{cdx,spdx,sbom-manifest}.json`. Linux and Windows ship the lightweight `Core` host (`--model-dir` / loopback / Agent CLI / Tier 3 bridge compatible).
 
 | OS / Architecture | File | Size | SHA-256 | Signing & Verification Status |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-Local-1.9.34-macOS-arm64.dmg` | 883.4 MiB (`926,354,878` B) | `cdb23eec4ba527cbc4733a01f68f0eccee74a15a25cd763133a4c29fe9f97cc5` | Developer ID signed, Apple notarized & stapled (`CodeWorks Local.app`, Gemma 3 1B IT `Q4_0`, PQC-anchored manifest & SBOM) |
-| **Linux** (`x86_64`) | `CodeWorks-Local-1.9.34-linux-x86_64.tar.gz` | 26.2 MiB (`27,506,688` B) | `208cf8d69a2278ca7704dc680c4d8ae7dbe04c96eb49b7c8e4a56ad204b2505d` | Unsigned tarball (PQC-anchored release manifest, `bwrap` verified) |
-| **Linux** (`amd64` `.deb`) | `codeworks-local_1.9.34_amd64.deb` | 19.7 MiB (`20,621,836` B) | `c913345a32721a6b37f0c649d66db244d915447fb94be2bb442c77d7c0702cb8` | Unsigned `.deb` package |
-| **Windows** (`x86_64`) | `CodeWorks-Local-1.9.34-windows-x86_64.zip` | 26.4 MiB (`27,651,551` B) | `5cc13a1eb20cf692d5f946552b982e6e3c50b78937f8be59b76ff581c1a877f5` | Authenticode unsigned (PQC-anchored release manifest, PE W^X & CFG + runtime verified) |
+| **macOS** (`arm64`) | `CodeWorks-Local-1.9.35-macOS-arm64.dmg` | 884.8 MiB (`927,782,592` B) | `ead4f10b59adbb9fe5ca48fa3e3240450c860c7f5d177524e6e5f4d0c90a0dfe` | Developer ID signed, Apple notarized & stapled (`CodeWorks Local.app`, Gemma 3 1B IT `Q4_0`, PQC-anchored manifest & SBOM) |
+| **Linux** (`x86_64`) | `CodeWorks-Local-1.9.35-linux-x86_64.tar.gz` | 26.6 MiB (`27,912,336` B) | `fec1db17b22c371bdeab002308a18130a261b0f47b84f5b5c4ba0f68bcf0d9b8` | Unsigned tarball (PQC-anchored release manifest, `bwrap --unshare-net` verified) |
+| **Linux** (`amd64` `.deb`) | `codeworks-local_1.9.35_amd64.deb` | 20.0 MiB (`20,934,706` B) | `88acd80b1d90877e4d716556d7fd792c30deb94848cddc4ed07b31c839747f1f` | Unsigned `.deb` package |
+| **Windows** (`x86_64`) | `CodeWorks-Local-1.9.35-windows-x86_64.zip` | 26.8 MiB (`28,103,103` B) | `f49679c106a5846f707c32122788e8d65b91a13f7f605b4a47f2fe7f085e29dd` | Authenticode unsigned (PQC-anchored release manifest, PE W^X & CFG + Win32 AppContainer runtime verified) |
 
 ### 2) Tauri Desktop (`CodeWorks.app` / `codeworks-desktop` + Pure-Rust Host)
-Native OS webview application shell (`calf-codeworks-desktop`, native menubar integration, macOS Sparkle/signed-DMG updater) paired with the pure-Rust host (`calf-codeworks`). macOS includes sealed `Gemma 3 1B IT (Q4_0)` weights + `calf-infer`, accompanied by `codeworks.{cdx,spdx,sbom-manifest}.json`.
+Native OS webview application shell (`calf-codeworks-desktop`, native menubar integration, macOS signed-DMG updater) paired with the pure-Rust host (`calf-codeworks`). macOS includes sealed `Gemma 3 1B IT (Q4_0)` weights + `calf-infer`, accompanied by `codeworks.{cdx,spdx,sbom-manifest}.json`.
 
 | OS / Architecture | File | Size | SHA-256 | Signing & Verification Status |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-1.9.34-macOS-arm64.dmg` | 885.3 MiB (`928,341,733` B) | `873d4c3f412215ab28778be28c04b4a6b74a149a7b3254784172fae07fa198e8` | Developer ID signed, Apple notarized & stapled (`CodeWorks.app`, PQC-anchored manifest & SBOM, Gemma 3 1B IT `Q4_0`) |
-| **Linux** (`x86_64`) | `CodeWorks-Desktop-1.9.34-linux-x86_64.tar.gz` | 28.2 MiB (`29,554,806` B) | `4cb155bebe79686a3e0801c23ce6fbcafd681080bcb433bba8c2ce40d6f6c254` | Unsigned tarball (`WebKit2GTK` + PQC-anchored release manifest) |
-| **Linux** (`amd64` `.deb`) | `codeworks-desktop_1.9.34_amd64.deb` | 21.1 MiB (`22,134,664` B) | `1d63306678ab286cc0b5592db3204365715225eac1556fff7e6c00bad2cfbbfe` | Unsigned `.deb` (`WebKit2GTK` + `xvfb` smoke tested) |
-| **Windows** (`x86_64`) | `CodeWorks-Desktop-1.9.34-windows-x86_64.zip` | 28.5 MiB (`29,871,230` B) | `a913412a9c3df86fd0306ad1c28d400183cc8a6719918b61d3ed5b880d5e3498` | Authenticode unsigned (PQC-anchored release manifest, PE W^X & CFG + runtime verified) |
+| **macOS** (`arm64`) | `CodeWorks-1.9.35-macOS-arm64.dmg` | 886.2 MiB (`929,196,373` B) | `d5ed4c6fabc30e85c684dc87e6a1a866913f1e15e3fe94d8e265524c69357ee8` | Developer ID signed, Apple notarized & stapled (`CodeWorks.app`, PQC-anchored manifest & SBOM, Gemma 3 1B IT `Q4_0`) |
+| **Linux** (`x86_64`) | `CodeWorks-Desktop-1.9.35-linux-x86_64.tar.gz` | 28.6 MiB (`29,961,513` B) | `a87469bdc6643dcd71c6d0426d87ee7225cad896d00c9971ebbf4a390acc3df7` | Unsigned tarball (`WebKit2GTK` + PQC-anchored release manifest) |
+| **Linux** (`amd64` `.deb`) | `codeworks-desktop_1.9.35_amd64.deb` | 21.4 MiB (`22,462,206` B) | `fcb556ca1cf68d81a05da6e485488d17a249bfae210d19dcc7b56f1dd7663166` | Unsigned `.deb` (`WebKit2GTK` + `xvfb` smoke tested) |
+| **Windows** (`x86_64`) | `CodeWorks-Desktop-1.9.35-windows-x86_64.zip` | 28.9 MiB (`30,322,967` B) | `1272cc69722a059f3c0398cb984d8d3d7219be5056286b6ac3c7cfd2215a1dd3` | Authenticode unsigned (PQC-anchored release manifest, PE W^X & CFG + Win32 AppContainer runtime verified) |
 
 Integrity check:
 ```sh

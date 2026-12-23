@@ -53,9 +53,9 @@ Core edition binaries statically link the following Rust open-source crates (Gem
 - **Direct crate dependencies**: `regex` (`=1.12.4`), `serde_json` (`=1.0.150`) — `MIT OR Apache-2.0` (`15` external crates in `Cargo.lock`)
 
 ### 2.5 `calf-codeworks-desktop` (Tauri Desktop Shell Edition)
-- **Total external crates in `Cargo.lock` including transitive dependencies**: `412` (included in `CodeWorks-1.9.34-macOS-arm64.dmg` / `CodeWorks-Desktop-*`, excluded from Minimal-TCB packages)
+- **Total external crates in `Cargo.lock` including transitive dependencies**: `412` (included in `CodeWorks-1.9.35-macOS-arm64.dmg` / `CodeWorks-Desktop-*`, excluded from Minimal-TCB packages)
 
-### 2.6 Deduplicated SBOM Totals (`v1.9.34`)
+### 2.6 Deduplicated SBOM Totals (`v1.9.35`)
 - **Minimal-TCB SBOM (`codeworks-minimal-tcb.{cdx,spdx}.json`)**: `283` Rust crates (`306` total components including bundled binaries, ML model entry, and CBOM primitives)
 - **Tauri Desktop SBOM (`codeworks.{cdx,spdx}.json`)**: `575` Rust crates (`599` total components including Tauri desktop shell, bundled binaries, ML model entry, and CBOM primitives)
 

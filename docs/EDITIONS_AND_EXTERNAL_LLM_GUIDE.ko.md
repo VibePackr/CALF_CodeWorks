@@ -25,13 +25,13 @@
 - **macOS**: `.dmg`를 열고 `.app`을 `Applications`로 복사해 실행합니다.
 - **Linux**: `.tar.gz`를 해제한 디렉터리에서 `./bin/calf-codeworks`를 실행하면 인접한 `share/CodeWorksEditor/` 및 `share/CodeWorksModel/`(Local-LLM)을 자동으로 탐색합니다.
   ```sh
-  tar -xzf CodeWorks-Local-1.9.34-linux-x86_64.tar.gz
+  tar -xzf CodeWorks-Local-1.9.35-linux-x86_64.tar.gz
   cd codeworks-*
   ./bin/calf-codeworks --projects-dir ~/CodeWorksProjects --listen 127.0.0.1:4178
   ```
 - **Windows**: `.zip` 압축을 푼 뒤 `bin\calf-codeworks.exe`를 실행합니다.
   ```powershell
-  Expand-Archive CodeWorks-Local-1.9.34-windows-x86_64.zip -DestinationPath .\CodeWorks
+  Expand-Archive CodeWorks-Local-1.9.35-windows-x86_64.zip -DestinationPath .\CodeWorks
   .\CodeWorks\bin\calf-codeworks.exe --projects-dir $HOME\CodeWorksProjects --listen 127.0.0.1:4178
   ```
 
@@ -92,3 +92,15 @@ calf-codeworks \
 ```
 
 - `calf-codeworks`는 공개키 핀(`--model-pqc-pubkey`)이 없는 상태로 무결성 미검증 모델 팩 실행을 기본적으로 거부(Fail-Closed)합니다.
+
+---
+
+## 4. Headless 시맨틱 및 형식 온톨로지 CLI (`v1.9.35`)
+
+`calf-codeworks cli`는 웹 서버나 GUI 없이 Zero-Network OS 샌드박스 LSP 3.17 엔진과 OWL 2 RL / SHACL 형식 온톨로지 엔진을 읽기 전용(`diskMutations: 0`, `grantsExecutionAuthority: false`)으로 실행합니다.
+
+```sh
+calf-codeworks cli doctor --workspace <DIR>
+calf-codeworks cli ontology summary|reason|query|impact|what-if|guardrails|export-rdf|fuse --workspace <DIR>
+calf-codeworks cli semantic status|hover|definition|references|rename|code-actions|batch --workspace <DIR>
+```
