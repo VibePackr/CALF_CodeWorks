@@ -8,13 +8,13 @@
 
 ## 1. 두 에디션 비교
 
-| 항목 | `Core` (Vanilla Minimal-TCB) | `Local-LLM` (Sealed Gemma 3 1B IT) |
-|---|---|---|
-| macOS 번들 ID | `local.calf.codeworks.core` (`CodeWorksCore.app`) | `local.calf.codeworks.local-llm` (`CodeWorksLocal.app`) |
-| 내장 모델 / 추론 엔진 | 없음 (경량 Core 배포본) | 포함 (`CodeWorksModel/`: `manifest.json` + Gemma 3 1B IT `Q4_0` `.gguf` + `calf-infer` + `llama.cpp`/`ggml` 라이브러리) |
-| 모델 무결성 서명 | 미포함 (사후 `--model-dir` 탑재 시 PQC 공개키 검증 가능) | 포함 (CNSA 2.0 하이브리드 서명 검증: `calf-govctl verify-model-pack`) |
-| 기본 포함 바이너리 | `calf-codeworks`, `calf-govctl`, `cwext`, `calf-wasm-host` (macOS 번들에 `codeworks-count` 포함) | Core 구성 + `calf-infer` |
-| 외부 LLM 사용 | 루프백 서버, 로컬 Agent CLI, Tier 3 MCP+HTTP 브로커, 사후 `--model-dir` 마운트 | 내장 Gemma 3 1B + 모든 외부 연동 경로 |
+| 항목 | `Core` (Vanilla Minimal-TCB) | `Local-LLM` (Sealed Gemma 3 1B IT) | `Desktop` (Tauri 2.12.5 셸, `Core`) |
+|---|---|---|---|
+| macOS 번들 ID | `local.calf.codeworks.core` (`CodeWorks Core.app`) | `local.calf.codeworks.local-llm` (`CodeWorks Local.app`) | `com.vibepackr.codeworks.desktop` (`CodeWorks Desktop.app`) |
+| 내장 모델 / 추론 엔진 | 없음 (경량 Core 배포본) | 포함 (`CodeWorksModel/`: `manifest.json` + Gemma 3 1B IT `Q4_0` `.gguf` + `calf-infer` + `llama.cpp`/`ggml` 라이브러리) | 없음 (경량 Core 배포본) |
+| 모델 무결성 서명 | 미포함 (사후 `--model-dir` 탑재 시 PQC 공개키 검증 가능) | 포함 (CNSA 2.0 하이브리드 서명 검증: `calf-govctl verify-model-pack`) | 미포함 (사후 `--model-dir` 탑재 시 PQC 공개키 검증 가능) |
+| 기본 포함 바이너리 | `calf-codeworks`, `calf-govctl`, `cwext`, `calf-wasm-host` (macOS 번들에 `codeworks-count` 포함) | Core 구성 + `calf-infer` | `calf-codeworks-desktop` + `calf-codeworks` + `calf-wasm-host` (Linux/Windows는 `calf-govctl`/`cwext` 포함) |
+| 외부 LLM 사용 | 루프백 서버, RFC1918 사내 GPU, 로컬 Agent CLI, Tier 3 MCP+HTTP 브로커, 사후 `--model-dir` 마운트 | 내장 Gemma 3 1B + 모든 외부 연동 경로 | `Core`와 동일 |
 
 ---
 
@@ -25,13 +25,13 @@
 - **macOS**: `.dmg`를 열고 `.app`을 `Applications`로 복사해 실행합니다.
 - **Linux**: `.tar.gz`를 해제한 디렉터리에서 `./bin/calf-codeworks`를 실행하면 인접한 `share/CodeWorksEditor/` 및 `share/CodeWorksModel/`(Local-LLM)을 자동으로 탐색합니다.
   ```sh
-  tar -xzf CodeWorks-Local-1.9.35-linux-x86_64.tar.gz
+  tar -xzf CodeWorks-Local-1.9.36-linux-x86_64.tar.gz
   cd codeworks-*
   ./bin/calf-codeworks --projects-dir ~/CodeWorksProjects --listen 127.0.0.1:4178
   ```
 - **Windows**: `.zip` 압축을 푼 뒤 `bin\calf-codeworks.exe`를 실행합니다.
   ```powershell
-  Expand-Archive CodeWorks-Local-1.9.35-windows-x86_64.zip -DestinationPath .\CodeWorks
+  Expand-Archive CodeWorks-Local-1.9.36-windows-x86_64.zip -DestinationPath .\CodeWorks
   .\CodeWorks\bin\calf-codeworks.exe --projects-dir $HOME\CodeWorksProjects --listen 127.0.0.1:4178
   ```
 
@@ -95,7 +95,7 @@ calf-codeworks \
 
 ---
 
-## 4. Headless 시맨틱 및 형식 온톨로지 CLI (`v1.9.35`)
+## 4. Headless 시맨틱 및 형식 온톨로지 CLI (`v1.9.36`)
 
 `calf-codeworks cli`는 웹 서버나 GUI 없이 Zero-Network OS 샌드박스 LSP 3.17 엔진과 OWL 2 RL / SHACL 형식 온톨로지 엔진을 읽기 전용(`diskMutations: 0`, `grantsExecutionAuthority: false`)으로 실행합니다.
 
@@ -104,3 +104,8 @@ calf-codeworks cli doctor --workspace <DIR>
 calf-codeworks cli ontology summary|reason|query|impact|what-if|guardrails|export-rdf|fuse --workspace <DIR>
 calf-codeworks cli semantic status|hover|definition|references|rename|code-actions|batch --workspace <DIR>
 ```
+
+## 5. 릴리즈 아카이브 서명 (`v1.9.36`)
+
+- **macOS (`arm64`)**: `Local` 및 `Desktop` `.app` / `.dmg` 번들은 Developer ID 서명, Hardened Runtime(JIT 권한 없음), Apple 공증·스테이플이 완료되었습니다.
+- **Linux (`x86_64`) & Windows (`x86_64`)**: 아카이브별 RSA-4096 GPG 분리 서명(`.asc` / `.zip.asc`)과 공개키(`*-gpg-pubkey.asc`, 지문 `ACA5F7AA0AE883F659BA9F54F5E7BE4876AA2A15`)를 제공합니다. Windows는 유료 CA Authenticode 미서명 상태(`authenticode_signed: false`)입니다.

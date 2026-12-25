@@ -8,13 +8,13 @@ This guide explains the differences between the **Vanilla Core (`core`)** and **
 
 ## 1. Edition Comparison
 
-| Attribute | `Core` (Vanilla Minimal-TCB) | `Local-LLM` (Sealed Gemma 3 1B IT) |
-|---|---|---|
-| macOS Bundle ID | `local.calf.codeworks.core` (`CodeWorksCore.app`) | `local.calf.codeworks.local-llm` (`CodeWorksLocal.app`) |
-| Embedded Model / Engine | None (lightweight Core archive) | Included (`CodeWorksModel/`: `manifest.json` + Gemma 3 1B IT `Q4_0` `.gguf` + `calf-infer` + `llama.cpp`/`ggml` shared libraries) |
-| Model Integrity Signing | Not bundled (verifies public key when `--model-dir` is mounted) | Included (CNSA 2.0 hybrid signature check: `calf-govctl verify-model-pack`) |
-| Included Binaries | `calf-codeworks`, `calf-govctl`, `cwext`, `calf-wasm-host` (`codeworks-count` in macOS bundle) | Core binaries + `calf-infer` |
-| External LLM Support | Loopback servers, local Agent CLIs, Tier 3 MCP+HTTP broker, post-install `--model-dir` | Embedded Gemma 3 1B + all external integration paths |
+| Attribute | `Core` (Vanilla Minimal-TCB) | `Local-LLM` (Sealed Gemma 3 1B IT) | `Desktop` (Tauri 2.12.5 Shell, `Core`) |
+|---|---|---|---|
+| macOS Bundle ID | `local.calf.codeworks.core` (`CodeWorks Core.app`) | `local.calf.codeworks.local-llm` (`CodeWorks Local.app`) | `com.vibepackr.codeworks.desktop` (`CodeWorks Desktop.app`) |
+| Embedded Model / Engine | None (lightweight Core archive) | Included (`CodeWorksModel/`: `manifest.json` + Gemma 3 1B IT `Q4_0` `.gguf` + `calf-infer` + `llama.cpp`/`ggml` shared libraries) | None (lightweight Core archive) |
+| Model Integrity Signing | Not bundled (verifies public key when `--model-dir` is mounted) | Included (CNSA 2.0 hybrid signature check: `calf-govctl verify-model-pack`) | Not bundled (verifies public key when `--model-dir` is mounted) |
+| Included Binaries | `calf-codeworks`, `calf-govctl`, `cwext`, `calf-wasm-host` (`codeworks-count` in macOS bundle) | Core binaries + `calf-infer` | `calf-codeworks-desktop` + `calf-codeworks` + `calf-wasm-host` (`calf-govctl`/`cwext` in Linux/Windows) |
+| External LLM Support | Loopback servers, RFC1918 Private GPU, local Agent CLIs, Tier 3 MCP+HTTP broker, post-install `--model-dir` | Embedded Gemma 3 1B + all external integration paths | Same as `Core` |
 
 ---
 
@@ -25,13 +25,13 @@ Each release archive (`macOS .dmg`, `Linux .tar.gz`, `Windows .zip`) ships `calf
 - **macOS**: Open the `.dmg` and copy the `.app` bundle into `Applications`.
 - **Linux**: Extract the `.tar.gz` and run `./bin/calf-codeworks`; adjacent `share/CodeWorksEditor/` and `share/CodeWorksModel/` (Local-LLM) directories are detected automatically.
   ```sh
-  tar -xzf CodeWorks-Local-1.9.35-linux-x86_64.tar.gz
+  tar -xzf CodeWorks-Local-1.9.36-linux-x86_64.tar.gz
   cd codeworks-*
   ./bin/calf-codeworks --projects-dir ~/CodeWorksProjects --listen 127.0.0.1:4178
   ```
 - **Windows**: Extract the `.zip` archive and launch `bin\calf-codeworks.exe`.
   ```powershell
-  Expand-Archive CodeWorks-Local-1.9.35-windows-x86_64.zip -DestinationPath .\CodeWorks
+  Expand-Archive CodeWorks-Local-1.9.36-windows-x86_64.zip -DestinationPath .\CodeWorks
   .\CodeWorks\bin\calf-codeworks.exe --projects-dir $HOME\CodeWorksProjects --listen 127.0.0.1:4178
   ```
 
@@ -95,7 +95,7 @@ calf-codeworks \
 
 ---
 
-## 4. Headless Semantic & Formal Ontology CLI (`v1.9.35`)
+## 4. Headless Semantic & Formal Ontology CLI (`v1.9.36`)
 
 `calf-codeworks cli` exposes the Zero-Network OS-sandboxed LSP 3.17 semantic engine and OWL 2 RL / SHACL formal ontology engine without launching a web server or GUI (`diskMutations: 0`, `grantsExecutionAuthority: false`):
 
@@ -104,3 +104,8 @@ calf-codeworks cli doctor --workspace <DIR>
 calf-codeworks cli ontology summary|reason|query|impact|what-if|guardrails|export-rdf|fuse --workspace <DIR>
 calf-codeworks cli semantic status|hover|definition|references|rename|code-actions|batch --workspace <DIR>
 ```
+
+## 5. Release Archive Signatures (`v1.9.36`)
+
+- **macOS (`arm64`)**: `Local` and `Desktop` `.app` / `.dmg` bundles are Developer ID signed, hardened runtime (zero JIT entitlements), Apple notarized and stapled.
+- **Linux (`x86_64`) & Windows (`x86_64`)**: Archives carry RSA-4096 GPG detached signatures (`.asc` / `.zip.asc`) verifiable with the bundled `*-gpg-pubkey.asc` (fingerprint `ACA5F7AA0AE883F659BA9F54F5E7BE4876AA2A15`). Windows archives are currently Authenticode unsigned (`authenticode_signed: false`).
