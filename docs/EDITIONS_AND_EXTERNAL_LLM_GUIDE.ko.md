@@ -25,13 +25,13 @@
 - **macOS**: `.dmg`를 열고 `.app`을 `Applications`로 복사해 실행합니다.
 - **Linux**: `.tar.gz`를 해제한 디렉터리에서 `./bin/calf-codeworks`를 실행하면 인접한 `share/CodeWorksEditor/` 및 `share/CodeWorksModel/`(Local-LLM)을 자동으로 탐색합니다.
   ```sh
-  tar -xzf CodeWorks-Local-1.9.36-linux-x86_64.tar.gz
+  tar -xzf CodeWorks-Local-1.9.37-linux-x86_64.tar.gz
   cd codeworks-*
   ./bin/calf-codeworks --projects-dir ~/CodeWorksProjects --listen 127.0.0.1:4178
   ```
 - **Windows**: `.zip` 압축을 푼 뒤 `bin\calf-codeworks.exe`를 실행합니다.
   ```powershell
-  Expand-Archive CodeWorks-Local-1.9.36-windows-x86_64.zip -DestinationPath .\CodeWorks
+  Expand-Archive CodeWorks-Local-1.9.37-windows-x86_64.zip -DestinationPath .\CodeWorks
   .\CodeWorks\bin\calf-codeworks.exe --projects-dir $HOME\CodeWorksProjects --listen 127.0.0.1:4178
   ```
 
@@ -95,7 +95,7 @@ calf-codeworks \
 
 ---
 
-## 4. Headless 시맨틱 및 형식 온톨로지 CLI (`v1.9.36`)
+## 4. Headless 시맨틱 및 형식 온톨로지 CLI (`v1.9.37`)
 
 `calf-codeworks cli`는 웹 서버나 GUI 없이 Zero-Network OS 샌드박스 LSP 3.17 엔진과 OWL 2 RL / SHACL 형식 온톨로지 엔진을 읽기 전용(`diskMutations: 0`, `grantsExecutionAuthority: false`)으로 실행합니다.
 
@@ -105,7 +105,7 @@ calf-codeworks cli ontology summary|reason|query|impact|what-if|guardrails|expor
 calf-codeworks cli semantic status|hover|definition|references|rename|code-actions|batch --workspace <DIR>
 ```
 
-## 5. 릴리즈 아카이브 서명 (`v1.9.36`)
+## 5. 릴리즈 아카이브 서명 (`v1.9.37`)
 
-- **macOS (`arm64`)**: `Local` 및 `Desktop` `.app` / `.dmg` 번들은 Developer ID 서명, Hardened Runtime(JIT 권한 없음), Apple 공증·스테이플이 완료되었습니다.
-- **Linux (`x86_64`) & Windows (`x86_64`)**: 아카이브별 RSA-4096 GPG 분리 서명(`.asc` / `.zip.asc`)과 공개키(`*-gpg-pubkey.asc`, 지문 `ACA5F7AA0AE883F659BA9F54F5E7BE4876AA2A15`)를 제공합니다. Windows는 유료 CA Authenticode 미서명 상태(`authenticode_signed: false`)입니다.
+- **macOS (`arm64`)**: `Local` 및 `Desktop` `.app` / `.dmg` 번들은 Developer ID 서명, Hardened Runtime(JIT 권한 없음), Apple 공증·스테이플, `CodeWorksLocal.icns` 포함 및 `EXTERNALLY_ANCHORED` PQC 매니페스트를 제공합니다.
+- **Linux (`x86_64`) & Windows (`x86_64`)**: `v1.9.37` 아카이브는 로컬 오프라인으로 빌드·하드닝되었습니다(Linux ELF W^X `gnu_stack_rwe_count: 0`, Windows PE32+ W^X/CFG `-C control-flow-guard=yes`). `v1.9.37`에는 GPG 분리 서명(`.asc`)이 포함되지 않으며(`gpg_signed: false`), Windows는 유료 CA Authenticode 미서명(`authenticode_signed: false`) 및 네이티브 런타임 스모크 미실행(`windows_runtime_verified: false`) 상태입니다.

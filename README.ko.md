@@ -2,17 +2,18 @@
 
 [English](README.md) | **한국어**
 
-[제품 쇼케이스](https://lab.vibepackr.com/codeworks/) · [VibePackr 플랫폼](https://www.vibepackr.com/) · [라이브 PoC](https://poc.vibepackr.com/) · [사용·설치 가이드](https://www.vibepackr.com/guide/) · [14화 만화 안내](https://www.vibepackr.com/comic/) · [릴리스 (v1.9.36)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.36)
+[제품 쇼케이스](https://lab.vibepackr.com/codeworks/) · [VibePackr 플랫폼](https://www.vibepackr.com/) · [라이브 PoC](https://poc.vibepackr.com/) · [사용·설치 가이드](https://www.vibepackr.com/guide/) · [14화 만화 안내](https://www.vibepackr.com/comic/) · [릴리스 (v1.9.37)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.37)
 
 `CALF CodeWorks`는 인터넷이 차단된 **폐쇄망(Air-Gapped) 및 오프라인 개발 환경**을 위해 설계된 순수 Rust 기반 Minimal-TCB 로컬 개발 환경(`calf-codeworks`)과 결정형 거버넌스·확장 샌드박스(`calf-govctl`, `cwext`, `calf-wasm-host`) 워크벤치입니다.
 
-이 GitHub 저장소는 **`CALF CodeWorks`의 공개 플러그인 SDK(`sdk/`)·문서(`docs/`)·오픈소스 고지(`THIRD_PARTY_NOTICES.ko.md`)** 만을 공개하며, 호스트·UI·거버넌스 엔진의 자체 소스코드는 포함하지 않습니다. 컴파일된 실행 바이너리는 **GitHub Releases (`v1.9.36`)** 에서 **macOS (`arm64`)**, **Linux (`x86_64` / `amd64`)**, **Windows (`x86_64`)** 대상으로 **Pure-Rust Minimal-TCB** (`CodeWorks-Local-*` / `codeworks-local_*`)와 **Tauri Desktop** (`CodeWorks-Desktop-*` / `codeworks-desktop_*`) 에디션으로 분리 배포됩니다.
+이 GitHub 저장소는 **`CALF CodeWorks`의 공개 플러그인 SDK(`sdk/`)·문서(`docs/`)·오픈소스 고지(`THIRD_PARTY_NOTICES.ko.md`)** 만을 공개하며, 호스트·UI·거버넌스 엔진의 자체 소스코드는 포함하지 않습니다. 컴파일된 실행 바이너리는 **GitHub Releases (`v1.9.37`)** 에서 **macOS (`arm64`)**, **Linux (`x86_64` / `amd64`)**, **Windows (`x86_64`)** 대상으로 **Pure-Rust Minimal-TCB** (`CodeWorks-Local-*` / `codeworks-local_*`)와 **Tauri Desktop** (`CodeWorks-Desktop-*` / `codeworks-desktop_*`) 에디션으로 분리 배포됩니다.
 
-### `v1.9.36` 주요 변경 사항
-- **거버넌스 기반 CoW VFS 섀도 에이전트 (`diskMutations: 0`)**: 모든 패치 생성과 테스트 검증을 메모리 CoW 섀도 워크스페이스에서 수행해 승인 전 디스크 변경을 차단합니다. SSE 실시간 스트리밍, 실행 중 취소/방향 수정(cancel/steer), 2회 동일 실패 스톨 감지(`StallTracker`), 상위 모델(Deep Tier) 자동 승격, 결정론적 경계값 퍼징, `spec_verify`, 온도 다양화 Best-of-N(최대 4샘플), 경험 원장 Few-Shot RAG, `<<<FILE:` 헤더 복구, `granite4:micro` 기본 비중국 모델 컴플라이언스 정책, Git worktree 병렬 세션 큐, 다중 파일 원자적 트랜잭션을 포함합니다.
-- **Zero-Net 내장 시맨틱 엔진 & 저지연 FIM/NEP**: 외부 LSP 없이 내장 `RepoIndexStore`만으로 정의 이동, 참조 검색, 호버, import/export 진단, Quick-Fix, 다중 파일 Rename(인메모리 Unified Diff + 온톨로지 What-If)을 제공하며, Ollama FIM 스트리밍, `llama-server /infill` 사이드카, 투기적 프리픽스 캐시, NEP, 증분 AST 인덱싱, 로컬 벡터 캐시, `esbuild` 웹 빌드 파이프라인(`2.45 MB` / `2.5 MB` 예산 이내)을 지원합니다.
-- **폐쇄망 사내 GPU·LoRA 바인딩 & `CALF Efficiency`**: 사내 RFC1918 OpenAI 호환·Ollama GPU 서버 및 검증된 `.gguf` LoRA 어댑터(`O_NOFOLLOW`, 비실행 비트, GGUF 매직, SHA-256) 자동 바인딩과 오프라인 LoRA 학습 레시피 출력, `CALF Efficiency`(위험도 `light`/`strict` 분류·영향 테스트·실패 로그 압축·시크릿 마스킹·독립 `CALF/Harness` 읽기 전용 감지), 중앙 정책 엔진, 해시 체인 SIEM JSONL 감사 로그, SSH stdio v2 원격 RPC를 포함합니다.
-- **3종 OS 검증·서명·릴리즈 (`51`개 에셋)**: Rust `290/290` + 통합 `6/6`, JS `125/125` + 서명 `6/6`, 위생 검사 `block: 0 / warn: 0`, `bench-coding-20` 모크 `20/20`, 3종 OS 네이티브 CI(`macos-15`, `ubuntu-24.04`, `windows-2022`) 통과. macOS `arm64` `Local`·`Desktop` DMG는 Developer ID 서명·Apple 공증·스테이플을 완료했고, Linux·Windows 아카이브는 RSA-4096 GPG 분리 서명(`.asc` / `.zip.asc`)과 `EXTERNALLY_ANCHORED` PQC 매니페스트를 제공합니다.
+### `v1.9.37` 주요 변경 사항
+- **계층형 로컬 추론 (`calf-infer.v3`) 및 Hardware Fit UI**: 계층형 MoE 라우팅, 공유 프리픽스 다중 토큰 1-Pass `score_choices`, OS 커널 선읽기(`posix_madvise` / `PrefetchVirtualMemory`), AI 연결 설정의 Hardware Fit UI, `localhost` IPv6→IPv4 안전 주소 폴백을 추가했습니다.
+- **순수 Rust 네이티브 AI 연결 검증 (`calf` 코어 미탑재 환경 지원)**: `--edition core`(`Minimal-TCB`, `Tauri Desktop`)에서 `ai-connection-state.json`(`0600` 원자적 저장)을 통해 로컬 루프백 LLM, 사내 RFC1918 Private LLM, 로컬 CLI(`agy`/`codex`/`claude` SHA-256 핀 및 5초 `--version` 검증)를 직접 검증·저장합니다(`openai` 직접 HTTPS API는 `501` 반환).
+- **온톨로지 방사형 뷰 다중 밴드 패킹 및 고밀도 엣지 감쇠**: 고팬아웃 그래프(`list.length > 10`)에서 라마누잔 타원 둘레 근사 기반 다중 밴드 섹터 패킹과 중심 수렴 스프링을 적용하고, 고밀도(`data-radial-dense="true"`) 상태에서 배경 엣지(`opacity: 0.08`)와 포커스 엣지(`0.44`)를 분리했습니다.
+- **macOS 앱 아이콘 번들링 및 리뷰 수정**: `--edition core` 스테이징 시 저장소 `desktop/icons/icon.icns`를 `CodeWorksLocal.icns`로 번들하도록 수정하고, 15건의 릴리즈 전 심층 코드 리뷰 수정을 반영했습니다.
+- **검증 및 릴리즈 (`42`개 에셋)**: Rust `workbench-host` `315/315` + `native_ai_connect` `3/3`, JS `115/115`, `eval-logic-harness` `40/40`, `bench-codeworks` `PASS`(`2,468,697 B / 2,500,000 B`), 위생 검사 `block: 0 / warn: 0`, 라이브 Headless Chrome CDP(`POST /api/workbench/ai` HTTP `200`, 165노드 방사형 뷰 `rings: 8`, `scale: 0.45`). macOS `arm64` `Local`·`Desktop` DMG는 Developer ID 서명·Apple 공증·스테이플·`EXTERNALLY_ANCHORED` 매니페스트를 포함하며, Linux·Windows 아카이브는 로컬 오프라인 W^X/CFG 빌드(`gpg_signed: false`, `authenticode_signed: false`, `windows_runtime_verified: false`)입니다.
 
 ---
 
@@ -45,35 +46,33 @@
 
 ---
 
-## 다운로드 (`v1.9.36` 릴리스 — Minimal-TCB · Tauri Desktop 분리 배포)
+## 다운로드 (`v1.9.37` 릴리스 — Minimal-TCB · Tauri Desktop 분리 배포)
 
-모든 배포 패키지, SHA-256/384/512 체크섬, RSA-4096 GPG 분리 서명(`.asc` / `.zip.asc`), PQC 앵커 `.release-manifest.json`, `SHA256SUMS.txt`, CycloneDX/SPDX SBOM(`292` 컴포넌트)은 [GitHub Releases (`v1.9.36`)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.36)에서 내려받을 수 있습니다.
+총 `42`개 배포 에셋(아카이브 `8`개, SHA-256/384/512 체크섬, `.release-manifest.json`, `SHA256SUMS.txt`, CycloneDX/SPDX SBOM `292` 컴포넌트)은 [GitHub Releases (`v1.9.37`)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.37)에서 내려받을 수 있습니다.
 
 ### 1) Pure-Rust Minimal-TCB (`Node 0 B` · `Tauri 0 B` · `JIT 0 B`)
 Tauri·Node.js·JIT RWX 없이 순수 Rust 호스트(`calf-codeworks`)와 격리 브라우저 셸로 동작하는 경량 `Core` 에디션입니다(모델 미내장; 로컬 Ollama `granite4:micro`, `llama-server /infill`, 사내 RFC1918 GPU 서버, Agent CLI, 서명된 `--model-dir` 모델 팩 연결).
 
 | OS / 아키텍처 | 파일명 | 크기 | SHA-256 | 서명 · 검증 상태 |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-Local-1.9.36-macos-arm64.dmg` | 28.7 MiB (`30,103,469` B) | `7141a240fc4a72af3dade81f04474f704118b6f0c2f283c38baa285cb90d0c48` | Developer ID 서명, Apple 공증·스테이플 (`core` Minimal-TCB, JIT 권한 없음, SBOM `292` 컴포넌트) |
-| **Linux** (`x86_64`) | `CodeWorks-Local-1.9.36-linux-x86_64.tar.gz` | 27.5 MiB (`28,797,642` B) | `d6b5dd7f7a82f69d536abe765c30f247f4fd259898dbb12899bb304bcfc62365` | ELF W^X 하드닝, RSA-4096 GPG 분리 서명(`.asc`), `EXTERNALLY_ANCHORED` PQC 매니페스트 |
-| **Linux** (`amd64` `.deb`) | `codeworks-local_1.9.36_amd64.deb` | 20.6 MiB (`21,646,080` B) | `418ddc46ab9e8ce6ed89995082e93a844f10ee8c576f39a0ede7a6ef6345ccca` | RSA-4096 GPG 분리 서명(`.asc`) |
-| **Windows** (`x86_64`) | `CodeWorks-Local-1.9.36-windows-x86_64.zip` | 27.7 MiB (`29,054,344` B) | `b2476320372f78960b764e08160f52501716d3ba7f141152a424070d108ae517` | PE32+ W^X/CFG, 런타임 검증 완료, RSA-4096 GPG `.zip.asc`, `EXTERNALLY_ANCHORED` 매니페스트 (`authenticode_signed: false`) |
+| **macOS** (`arm64`) | `CodeWorks-Local-1.9.37-macos-arm64.dmg` | 30.3 MiB (`31,754,308` B) | `b04ce7c563dad8cab81cdfb2628dc1799d2a3571149546c22a5fc29435f04696` | Developer ID 서명, Apple 공증·스테이플, `CodeWorksLocal.icns` 포함, `EXTERNALLY_ANCHORED` 매니페스트 |
+| **Linux** (`x86_64`) | `CodeWorks-Local-1.9.37-linux-x86_64.tar.gz` | 27.7 MiB (`29,021,726` B) | `d4bc604577092a328e0b180e1a0d1e2c5b11383df47d420e0aae790c66b52d21` | ELF W^X 하드닝(`gnu_stack_rwe_count: 0`), 로컬 오프라인 빌드, `gpg_signed: false`, `LOCAL_HASH_CHAIN_ONLY` |
+| **Linux** (`amd64` `.deb`) | `codeworks-local_1.9.37_amd64.deb` | 19.3 MiB (`20,282,992` B) | `e8b79249c2be873e39273e90791810dd85c64f37a58cc57d697277351b46cb15` | ELF W^X 하드닝, 로컬 오프라인 빌드, `gpg_signed: false` |
+| **Windows** (`x86_64`) | `CodeWorks-Local-1.9.37-windows-x86_64.zip` | 28.0 MiB (`29,315,483` B) | `d7d084622d4a384af4271232c62913d24ed9183ac6c861d0bd8cfc19407b24cb` | PE32+ W^X/CFG 하드닝, 로컬 크로스 빌드(`cargo xwin`), `authenticode_signed: false`, `gpg_signed: false`, `windows_runtime_verified: false` |
 
 ### 2) Tauri Desktop (`CodeWorks Desktop.app` / `codeworks-desktop` + Pure-Rust 호스트)
 네이티브 OS WebView 셸(`calf-codeworks-desktop`, 네이티브 메뉴바 통합)과 순수 Rust 호스트(`calf-codeworks`)를 결합한 `Core` 데스크톱 에디션입니다(모델 미내장; 로컬 Ollama `granite4:micro`, `llama-server /infill`, 사내 RFC1918 GPU 서버, Agent CLI, 서명된 `--model-dir` 모델 팩 연결).
 
 | OS / 아키텍처 | 파일명 | 크기 | SHA-256 | 서명 · 검증 상태 |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-Desktop-1.9.36-macos-arm64.dmg` | 32.3 MiB (`33,819,881` B) | `be2c998a25d9d05018eab4730fa5e4dd56b9827575058edbfcb4c1e9679987ee` | Developer ID 서명, Apple 공증·스테이플 (`CodeWorks Desktop.app`, `EXTERNALLY_ANCHORED` 매니페스트, 스모크 exit `0`) |
-| **Linux** (`x86_64`) | `CodeWorks-Desktop-1.9.36-linux-x86_64.tar.gz` | 29.4 MiB (`30,838,020` B) | `4bb90c1aef5b9d9d55aae3e9466918a7d4fe03076b566f798a883cc3b328e852` | `WebKit2GTK`, RSA-4096 GPG 분리 서명(`.asc`), `EXTERNALLY_ANCHORED` PQC 매니페스트 |
-| **Linux** (`amd64` `.deb`) | `codeworks-desktop_1.9.36_amd64.deb` | 22.1 MiB (`23,134,828` B) | `3c047656c06c06939387575ea3ad99642b61e33abe6985e37fc40bdd5119d358` | `WebKit2GTK`, RSA-4096 GPG 분리 서명(`.asc`) |
-| **Windows** (`x86_64`) | `CodeWorks-Desktop-1.9.36-windows-x86_64.zip` | 29.8 MiB (`31,270,324` B) | `93f162daaa674d718a8792f4f1b44afa5c350bbf8f07a9eb1b3689f7e9a13990` | PE32+ W^X/CFG, 런타임 검증 완료, RSA-4096 GPG `.zip.asc`, `EXTERNALLY_ANCHORED` 매니페스트 (`authenticode_signed: false`) |
+| **macOS** (`arm64`) | `CodeWorks-Desktop-1.9.37-macos-arm64.dmg` | 32.4 MiB (`33,954,354` B) | `10388e8b648e46b5b34e92c2be70d99f3681f53e3be4eb8a76115b60d5f9dcf8` | Developer ID 서명, Apple 공증·스테이플, `CodeWorksLocal.icns` 포함, `EXTERNALLY_ANCHORED` 매니페스트 |
+| **Linux** (`x86_64`) | `CodeWorks-Desktop-1.9.37-linux-x86_64.tar.gz` | 29.6 MiB (`31,081,028` B) | `846a8f596b97b8199a123b87e391da664c6cf582cb241086e75b6449c5ceaaf1` | `WebKit2GTK`, ELF W^X 하드닝, 로컬 오프라인 빌드, `gpg_signed: false`, `LOCAL_HASH_CHAIN_ONLY` |
+| **Linux** (`amd64` `.deb`) | `codeworks-desktop_1.9.37_amd64.deb` | 20.7 MiB (`21,719,420` B) | `c7046d8b53947c35663933f356fa4564f8e80d608648c1eb805b82194070ef470` | `WebKit2GTK`, ELF W^X 하드닝, 로컬 오프라인 빌드, `gpg_signed: false` |
+| **Windows** (`x86_64`) | `CodeWorks-Desktop-1.9.37-windows-x86_64.zip` | 30.1 MiB (`31,528,510` B) | `cb934374ed9715516265318689d0e58d1b3a5fe50dec4114cd056de05b2bf207` | PE32+ W^X/CFG 하드닝, 로컬 크로스 빌드(`cargo xwin`), `authenticode_signed: false`, `gpg_signed: false`, `windows_runtime_verified: false` |
 
-무결성 검증 (GPG 키 지문 `ACA5F7AA0AE883F659BA9F54F5E7BE4876AA2A15`):
+무결성 검증:
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-gpg --import *-gpg-pubkey.asc
-gpg --verify CodeWorks-Local-1.9.36-linux-x86_64.tar.gz.asc CodeWorks-Local-1.9.36-linux-x86_64.tar.gz
 ```
 
 ---

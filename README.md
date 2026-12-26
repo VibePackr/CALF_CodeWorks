@@ -2,17 +2,18 @@
 
 **English** | [한국어](README.ko.md)
 
-[Product Showcase](https://lab.vibepackr.com/codeworks/) · [VibePackr Platform](https://www.vibepackr.com/) · [Live PoC](https://poc.vibepackr.com/) · [Usage & Install Guide](https://www.vibepackr.com/guide/) · [14-Episode Comic](https://www.vibepackr.com/comic/) · [Releases (v1.9.36)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.36)
+[Product Showcase](https://lab.vibepackr.com/codeworks/) · [VibePackr Platform](https://www.vibepackr.com/) · [Live PoC](https://poc.vibepackr.com/) · [Usage & Install Guide](https://www.vibepackr.com/guide/) · [14-Episode Comic](https://www.vibepackr.com/comic/) · [Releases (v1.9.37)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.37)
 
 `CALF CodeWorks` is a pure-Rust Minimal-TCB local development environment (`calf-codeworks`) paired with a deterministic governance and extension sandbox (`calf-govctl`, `cwext`, `calf-wasm-host`), built for **air-gapped and offline development environments**.
 
-This repository publishes only the **public Plugin SDK (`sdk/`), documentation (`docs/`), and open-source notices (`THIRD_PARTY_NOTICES.md`)** for `CALF CodeWorks`. Proprietary host, UI, and governance engine source code is not included in this repository. Prebuilt binaries are distributed via **GitHub Releases (`v1.9.36`)** in two clearly separated editions across **macOS (`arm64`)**, **Linux (`x86_64` / `amd64`)**, and **Windows (`x86_64`)**: **Pure-Rust Minimal-TCB** (`CodeWorks-Local-*` / `codeworks-local_*`) and **Tauri Desktop** (`CodeWorks-Desktop-*` / `codeworks-desktop_*`).
+This repository publishes only the **public Plugin SDK (`sdk/`), documentation (`docs/`), and open-source notices (`THIRD_PARTY_NOTICES.md`)** for `CALF CodeWorks`. Proprietary host, UI, and governance engine source code is not included in this repository. Prebuilt binaries are distributed via **GitHub Releases (`v1.9.37`)** in two clearly separated editions across **macOS (`arm64`)**, **Linux (`x86_64` / `amd64`)**, and **Windows (`x86_64`)**: **Pure-Rust Minimal-TCB** (`CodeWorks-Local-*` / `codeworks-local_*`) and **Tauri Desktop** (`CodeWorks-Desktop-*` / `codeworks-desktop_*`).
 
-### What's New in `v1.9.36`
-- **Governed CoW VFS Shadow Agent (`diskMutations: 0`)**: Executes patch generation and verification inside an in-memory Copy-on-Write shadow workspace before disk writes require approval. Adds SSE streaming, mid-run cancel/steer, 2-strike identical-failure stall detection (`StallTracker`), Deep Tier auto-escalation, deterministic boundary fuzzing, execution-based `spec_verify`, temperature-diversified Best-of-N (up to 4 samples), experience-ledger Few-Shot RAG, `<<<FILE:` recovery, `granite4:micro` default non-China model compliance policy, Git worktree parallel session queue, and atomic multi-file transactions.
-- **Zero-Net Built-in Semantic Engine & Low-Latency FIM/NEP**: Provides go-to-definition, references, hover, import/export diagnostics, Quick-Fix, and multi-file `rename` (in-memory unified diff + ontology What-If) from the built-in `RepoIndexStore` without requiring external LSP servers, paired with native Ollama FIM streaming, `llama-server /infill` sidecar management, speculative prefix caching, Next Edit Prediction (NEP), incremental AST indexing, local vector cache, and the `esbuild` web build pipeline (`2.45 MB` / `2.5 MB` budget).
-- **Air-Gap Private GPU/LoRA Binding & `CALF Efficiency`**: Adds runtime/CLI/UI binding for internal RFC1918 OpenAI-compatible/Ollama GPU servers and verified `.gguf` LoRA adapters (`O_NOFOLLOW`, non-exec bit, GGUF magic, SHA-256) with offline LoRA training recipe emission, embedded `CALF Efficiency` (`light`/`strict` risk classification, affected test routing, failure compression, secret redaction, read-only `CALF/Harness` detection), central policy engine, hash-chained SIEM JSONL audit logs, and SSH stdio v2 remote RPC.
-- **3-OS CI, Signing & Release (`51` Assets)**: Passed Rust `290/290` + integration `6/6`, JS `125/125` + signing `6/6`, hygiene (`block: 0 / warn: 0`), `bench-coding-20` mock `20/20`, and 3-OS native CI (`macos-15`, `ubuntu-24.04`, `windows-2022`). macOS `arm64` `Local` and `Desktop` DMGs are Developer ID signed, Apple notarized & stapled; Linux and Windows archives carry RSA-4096 GPG detached signatures (`.asc` / `.zip.asc`) and `EXTERNALLY_ANCHORED` PQC manifests.
+### What's New in `v1.9.37`
+- **Tiered Local Inference (`calf-infer.v3`) & Hardware Fit UI**: Adds tiered MoE routing, 1-Pass shared-prefix multi-token `score_choices`, OS kernel readahead (`posix_madvise` / `PrefetchVirtualMemory`), Hardware Fit summary inside AI Connection settings, and localhost IPv6-to-IPv4 safe-address fallback.
+- **Pure-Rust Native AI Verification (No Bundled `calf` Core Required)**: Enables `--edition core` (`Minimal-TCB` and `Tauri Desktop`) to verify and persist AI connections atomically (`ai-connection-state.json`, mode `0600`) across local loopback LLM servers, private RFC1918 LLM gateways, and local CLIs (`agy`/`codex`/`claude` with SHA-256 pinning and 5s `--version` probe). Direct OpenAI HTTPS API returns `501` without bundled `calf` core.
+- **Compact Multi-Band Radial Ontology View**: Replaces single-ring radius expansion on high-fanout graphs with dynamic concentric multi-band sector packing (Ramanujan ellipse perimeter capacity + descending degree ordering) and dense edge decluttering (`data-radial-dense="true"`, background edges `opacity: 0.08`, focus edges `0.44`, hover `0.9`).
+- **macOS App Icon Bundling & Pre-Release Fixes**: Bundles `CodeWorksLocal.icns` from repository `desktop/icons/icon.icns` during `--edition core` staging and incorporates 15 pre-release deep review fixes.
+- **Verification & Release (`42` Assets)**: Rust `workbench-host` `315/315` + `native_ai_connect` `3/3`, JS `115/115`, `eval-logic-harness` `40/40`, `bench-codeworks` `PASS` (`2,468,697 B / 2,500,000 B`), hygiene (`block: 0 / warn: 0`), live Headless Chrome CDP check (`POST /api/workbench/ai` HTTP `200`, 165-node radial view `rings: 8`, `scale: 0.45`). macOS `arm64` `Local` and `Desktop` DMGs are Developer ID signed, Apple notarized & stapled, and `EXTERNALLY_ANCHORED`; Linux and Windows archives are local offline W^X/CFG builds (`gpg_signed: false`, `authenticode_signed: false`, `windows_runtime_verified: false`).
 
 ---
 
@@ -45,35 +46,33 @@ This repository publishes only the **public Plugin SDK (`sdk/`), documentation (
 
 ---
 
-## Downloads (`v1.9.36` Release — Separated Minimal-TCB & Tauri Desktop)
+## Downloads (`v1.9.37` Release — Separated Minimal-TCB & Tauri Desktop)
 
-All release archives, SHA-256/384/512 checksums, RSA-4096 GPG detached signatures (`.asc` / `.zip.asc`), PQC-anchored `.release-manifest.json` files, `SHA256SUMS.txt`, and CycloneDX/SPDX SBOM (`292` components) are distributed on [GitHub Releases (`v1.9.36`)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.36).
+All `42` release artifacts (`8` archives, SHA-256/384/512 checksums, `.release-manifest.json` files, `SHA256SUMS.txt`, and CycloneDX/SPDX SBOM for `292` components) are distributed on [GitHub Releases (`v1.9.37`)](https://github.com/VibePackr/CALF_CodeWorks/releases/tag/v1.9.37).
 
 ### 1) Pure-Rust Minimal-TCB (`Node 0 B` · `Tauri 0 B` · `JIT 0 B`)
-Zero-Tauri pure-Rust host (`calf-codeworks`), zero Node.js, zero JIT RWX. Uses an isolated ephemeral browser shell on macOS/Linux/Windows. `v1.9.36` packages ship the lightweight `Core` edition (model-free; connect local Ollama `granite4:micro`, `llama-server /infill`, internal RFC1918 GPU servers, Agent CLIs, or signed `--model-dir` packs).
+Zero-Tauri pure-Rust host (`calf-codeworks`), zero Node.js, zero JIT RWX. Uses an isolated ephemeral browser shell on macOS/Linux/Windows. `v1.9.37` packages ship the lightweight `Core` edition (model-free; connect local Ollama `granite4:micro`, `llama-server /infill`, internal RFC1918 GPU servers, Agent CLIs, or signed `--model-dir` packs).
 
 | OS / Architecture | File | Size | SHA-256 | Signing & Verification Status |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-Local-1.9.36-macos-arm64.dmg` | 28.7 MiB (`30,103,469` B) | `7141a240fc4a72af3dade81f04474f704118b6f0c2f283c38baa285cb90d0c48` | Developer ID signed, Apple notarized & stapled (`core` Minimal-TCB, zero JIT entitlements, SBOM `292` components) |
-| **Linux** (`x86_64`) | `CodeWorks-Local-1.9.36-linux-x86_64.tar.gz` | 27.5 MiB (`28,797,642` B) | `d6b5dd7f7a82f69d536abe765c30f247f4fd259898dbb12899bb304bcfc62365` | ELF W^X hardened, RSA-4096 GPG detached `.asc`, `EXTERNALLY_ANCHORED` PQC manifest |
-| **Linux** (`amd64` `.deb`) | `codeworks-local_1.9.36_amd64.deb` | 20.6 MiB (`21,646,080` B) | `418ddc46ab9e8ce6ed89995082e93a844f10ee8c576f39a0ede7a6ef6345ccca` | RSA-4096 GPG detached `.asc` |
-| **Windows** (`x86_64`) | `CodeWorks-Local-1.9.36-windows-x86_64.zip` | 27.7 MiB (`29,054,344` B) | `b2476320372f78960b764e08160f52501716d3ba7f141152a424070d108ae517` | PE32+ W^X/CFG, runtime verified, RSA-4096 GPG `.zip.asc`, `EXTERNALLY_ANCHORED` manifest (`authenticode_signed: false`) |
+| **macOS** (`arm64`) | `CodeWorks-Local-1.9.37-macos-arm64.dmg` | 30.3 MiB (`31,754,308` B) | `b04ce7c563dad8cab81cdfb2628dc1799d2a3571149546c22a5fc29435f04696` | Developer ID signed, Apple notarized & stapled, `CodeWorksLocal.icns` bundled, `EXTERNALLY_ANCHORED` manifest |
+| **Linux** (`x86_64`) | `CodeWorks-Local-1.9.37-linux-x86_64.tar.gz` | 27.7 MiB (`29,021,726` B) | `d4bc604577092a328e0b180e1a0d1e2c5b11383df47d420e0aae790c66b52d21` | ELF W^X hardened (`gnu_stack_rwe_count: 0`), local offline build, `gpg_signed: false`, `LOCAL_HASH_CHAIN_ONLY` |
+| **Linux** (`amd64` `.deb`) | `codeworks-local_1.9.37_amd64.deb` | 19.3 MiB (`20,282,992` B) | `e8b79249c2be873e39273e90791810dd85c64f37a58cc57d697277351b46cb15` | ELF W^X hardened, local offline build, `gpg_signed: false` |
+| **Windows** (`x86_64`) | `CodeWorks-Local-1.9.37-windows-x86_64.zip` | 28.0 MiB (`29,315,483` B) | `d7d084622d4a384af4271232c62913d24ed9183ac6c861d0bd8cfc19407b24cb` | PE32+ W^X/CFG hardened, local cross-build (`cargo xwin`), `authenticode_signed: false`, `gpg_signed: false`, `windows_runtime_verified: false` |
 
 ### 2) Tauri Desktop (`CodeWorks Desktop.app` / `codeworks-desktop` + Pure-Rust Host)
 Native OS webview application shell (`calf-codeworks-desktop`, native menubar integration) paired with the pure-Rust host (`calf-codeworks`) in `core` edition (model-free; connect local Ollama `granite4:micro`, `llama-server /infill`, internal RFC1918 GPU servers, Agent CLIs, or signed `--model-dir` packs).
 
 | OS / Architecture | File | Size | SHA-256 | Signing & Verification Status |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-Desktop-1.9.36-macos-arm64.dmg` | 32.3 MiB (`33,819,881` B) | `be2c998a25d9d05018eab4730fa5e4dd56b9827575058edbfcb4c1e9679987ee` | Developer ID signed, Apple notarized & stapled (`CodeWorks Desktop.app`, `EXTERNALLY_ANCHORED` manifest, smoke exit `0`) |
-| **Linux** (`x86_64`) | `CodeWorks-Desktop-1.9.36-linux-x86_64.tar.gz` | 29.4 MiB (`30,838,020` B) | `4bb90c1aef5b9d9d55aae3e9466918a7d4fe03076b566f798a883cc3b328e852` | `WebKit2GTK`, RSA-4096 GPG detached `.asc`, `EXTERNALLY_ANCHORED` PQC manifest |
-| **Linux** (`amd64` `.deb`) | `codeworks-desktop_1.9.36_amd64.deb` | 22.1 MiB (`23,134,828` B) | `3c047656c06c06939387575ea3ad99642b61e33abe6985e37fc40bdd5119d358` | `WebKit2GTK`, RSA-4096 GPG detached `.asc` |
-| **Windows** (`x86_64`) | `CodeWorks-Desktop-1.9.36-windows-x86_64.zip` | 29.8 MiB (`31,270,324` B) | `93f162daaa674d718a8792f4f1b44afa5c350bbf8f07a9eb1b3689f7e9a13990` | PE32+ W^X/CFG, runtime verified, RSA-4096 GPG `.zip.asc`, `EXTERNALLY_ANCHORED` manifest (`authenticode_signed: false`) |
+| **macOS** (`arm64`) | `CodeWorks-Desktop-1.9.37-macos-arm64.dmg` | 32.4 MiB (`33,954,354` B) | `10388e8b648e46b5b34e92c2be70d99f3681f53e3be4eb8a76115b60d5f9dcf8` | Developer ID signed, Apple notarized & stapled, `CodeWorksLocal.icns` bundled, `EXTERNALLY_ANCHORED` manifest |
+| **Linux** (`x86_64`) | `CodeWorks-Desktop-1.9.37-linux-x86_64.tar.gz` | 29.6 MiB (`31,081,028` B) | `846a8f596b97b8199a123b87e391da664c6cf582cb241086e75b6449c5ceaaf1` | `WebKit2GTK`, ELF W^X hardened, local offline build, `gpg_signed: false`, `LOCAL_HASH_CHAIN_ONLY` |
+| **Linux** (`amd64` `.deb`) | `codeworks-desktop_1.9.37_amd64.deb` | 20.7 MiB (`21,719,420` B) | `c7046d8b53947c35663933f356fa4564f8e80d608648c1eb805b82194070ef470` | `WebKit2GTK`, ELF W^X hardened, local offline build, `gpg_signed: false` |
+| **Windows** (`x86_64`) | `CodeWorks-Desktop-1.9.37-windows-x86_64.zip` | 30.1 MiB (`31,528,510` B) | `cb934374ed9715516265318689d0e58d1b3a5fe50dec4114cd056de05b2bf207` | PE32+ W^X/CFG hardened, local cross-build (`cargo xwin`), `authenticode_signed: false`, `gpg_signed: false`, `windows_runtime_verified: false` |
 
-Integrity check (GPG key fingerprint `ACA5F7AA0AE883F659BA9F54F5E7BE4876AA2A15`):
+Integrity check:
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-gpg --import *-gpg-pubkey.asc
-gpg --verify CodeWorks-Local-1.9.36-linux-x86_64.tar.gz.asc CodeWorks-Local-1.9.36-linux-x86_64.tar.gz
 ```
 
 ---

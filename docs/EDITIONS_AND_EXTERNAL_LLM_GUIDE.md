@@ -25,13 +25,13 @@ Each release archive (`macOS .dmg`, `Linux .tar.gz`, `Windows .zip`) ships `calf
 - **macOS**: Open the `.dmg` and copy the `.app` bundle into `Applications`.
 - **Linux**: Extract the `.tar.gz` and run `./bin/calf-codeworks`; adjacent `share/CodeWorksEditor/` and `share/CodeWorksModel/` (Local-LLM) directories are detected automatically.
   ```sh
-  tar -xzf CodeWorks-Local-1.9.36-linux-x86_64.tar.gz
+  tar -xzf CodeWorks-Local-1.9.37-linux-x86_64.tar.gz
   cd codeworks-*
   ./bin/calf-codeworks --projects-dir ~/CodeWorksProjects --listen 127.0.0.1:4178
   ```
 - **Windows**: Extract the `.zip` archive and launch `bin\calf-codeworks.exe`.
   ```powershell
-  Expand-Archive CodeWorks-Local-1.9.36-windows-x86_64.zip -DestinationPath .\CodeWorks
+  Expand-Archive CodeWorks-Local-1.9.37-windows-x86_64.zip -DestinationPath .\CodeWorks
   .\CodeWorks\bin\calf-codeworks.exe --projects-dir $HOME\CodeWorksProjects --listen 127.0.0.1:4178
   ```
 
@@ -95,7 +95,7 @@ calf-codeworks \
 
 ---
 
-## 4. Headless Semantic & Formal Ontology CLI (`v1.9.36`)
+## 4. Headless Semantic & Formal Ontology CLI (`v1.9.37`)
 
 `calf-codeworks cli` exposes the Zero-Network OS-sandboxed LSP 3.17 semantic engine and OWL 2 RL / SHACL formal ontology engine without launching a web server or GUI (`diskMutations: 0`, `grantsExecutionAuthority: false`):
 
@@ -105,7 +105,7 @@ calf-codeworks cli ontology summary|reason|query|impact|what-if|guardrails|expor
 calf-codeworks cli semantic status|hover|definition|references|rename|code-actions|batch --workspace <DIR>
 ```
 
-## 5. Release Archive Signatures (`v1.9.36`)
+## 5. Release Archive Signatures (`v1.9.37`)
 
-- **macOS (`arm64`)**: `Local` and `Desktop` `.app` / `.dmg` bundles are Developer ID signed, hardened runtime (zero JIT entitlements), Apple notarized and stapled.
-- **Linux (`x86_64`) & Windows (`x86_64`)**: Archives carry RSA-4096 GPG detached signatures (`.asc` / `.zip.asc`) verifiable with the bundled `*-gpg-pubkey.asc` (fingerprint `ACA5F7AA0AE883F659BA9F54F5E7BE4876AA2A15`). Windows archives are currently Authenticode unsigned (`authenticode_signed: false`).
+- **macOS (`arm64`)**: `Local` and `Desktop` `.app` / `.dmg` bundles are Developer ID signed, hardened runtime (zero JIT entitlements), Apple notarized and stapled, with `CodeWorksLocal.icns` bundled and `EXTERNALLY_ANCHORED` PQC manifests.
+- **Linux (`x86_64`) & Windows (`x86_64`)**: `v1.9.37` archives were built and hardened locally offline (Linux ELF W^X `gnu_stack_rwe_count: 0`, Windows PE32+ W^X/CFG `-C control-flow-guard=yes`). Detached GPG `.asc` signatures are not included in `v1.9.37` (`gpg_signed: false`), Windows archives carry no Authenticode certificate (`authenticode_signed: false`), and Windows native runtime smoke tests were not executed (`windows_runtime_verified: false`).
